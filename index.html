@@ -566,6 +566,19 @@ body{font-size:17px;line-height:1.4}
 .project-empty{padding:12px 0;color:var(--muted);font-size:14px}
 @media(max-width:480px){.project-card{padding:14px}.project-add{grid-template-columns:minmax(0,1fr) 112px}.project-add .inp{font-size:14px}}
 
+/* ---------- shopping list ---------- */
+.shopping-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.shopping-card h3{font-family:var(--display);font-size:23px;font-weight:400;margin:0 0 10px}
+.shopping-list{display:flex;flex-direction:column}
+.shopping-item{display:grid;grid-template-columns:28px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.shopping-check{width:25px;height:25px;border:1.5px solid var(--line2);border-radius:6px;background:transparent;color:transparent;padding:0;cursor:pointer}
+.shopping-check[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--on-accent)}
+.shopping-item.done span{text-decoration:line-through;color:var(--muted)}
+.shopping-item span{font-size:16px;overflow-wrap:anywhere}
+.shopping-empty{padding:12px 0;color:var(--muted);font-size:14px}
+.shopping-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.shopping-add .inp{font-size:15px;padding:10px}
+@media(max-width:480px){.shopping-card{padding:14px}.shopping-add .inp{font-size:14px}}
 /* ---------- today weather ---------- */
 .weather-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--verd) 12%,var(--surface)),var(--surface) 72%)}
 .weather-card::after{content:"";position:absolute;width:150px;height:150px;right:-54px;top:-78px;border:1px solid color-mix(in srgb,var(--verd) 18%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--verd) 4%,transparent),0 0 0 38px color-mix(in srgb,var(--verd) 3%,transparent);pointer-events:none}
@@ -681,6 +694,7 @@ function load(){
   S.meals=S.meals&&typeof S.meals==='object'?S.meals:{};
   S.homeTasks=Array.isArray(S.homeTasks)?S.homeTasks:[];
   S.projects=Array.isArray(S.projects)?S.projects:[];
+  S.shopping=Array.isArray(S.shopping)?S.shopping:[];
   try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month'].includes(u.view))UI.view=u.view}catch(e){}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -977,6 +991,15 @@ function monthHTML(date){
   }
   return h+'</div></div>';
 }
+function shoppingHTML(){
+  const items=S.shopping;
+  let h=`<section class="shopping-card" aria-label="Shopping list"><h3>Shopping list</h3><div class="shopping-list">`;
+  if(!items.length)h+=`<div class="shopping-empty">Your list is clear. Add anything you need to pick up.</div>`;
+  items.forEach(item=>h+=`<div class="shopping-item${item.done?' done':''}"><button class="shopping-check" type="button" data-shopping-done="${esc(item.id)}" aria-label="${item.done?'Uncheck':'Check'} ${esc(item.text)}" aria-pressed="${!!item.done}">${item.done?'✓':''}</button><span>${esc(item.text)}</span><button class="home-delete" type="button" data-shopping-delete="${esc(item.id)}" aria-label="Remove ${esc(item.text)}">×</button></div>`);
+  h+=`</div><form class="shopping-add" id="shopping-add-form" data-shopping-form><input class="inp" name="item" maxlength="100" placeholder="Add to shopping list…" aria-label="Shopping list item" required><button class="btn" type="submit">Add</button></form></section>`;
+  return h;
+}
+
 function projectsHTML(){
   const projects=S.projects;
   let h=`<section class="project-card" aria-label="My projects"><h3>My projects &amp; interests</h3><div class="project-list">`;
@@ -1048,6 +1071,7 @@ function glanceHTML(date){
   if(isT)h+=mealsHTML(date);
   if(isT)h+=homeTasksHTML(date);
   if(isT)h+=projectsHTML();
+  if(isT)h+=shoppingHTML();
   /* agenda */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
@@ -1177,6 +1201,14 @@ main.addEventListener('submit',e=>{
     const title=project.elements.title.value.trim();
     if(!title)return;
     S.projects.push({id:uid(),title,area:project.elements.area.value,next:'',status:'active'});
+    save();render();return;
+  }
+  const shopping=e.target.closest('[data-shopping-form]');
+  if(shopping){
+    e.preventDefault();
+    const item=shopping.elements.item.value.trim();
+    if(!item)return;
+    S.shopping.push({id:uid(),text:item,done:false});
     save();render();
   }
 });
@@ -1185,6 +1217,10 @@ main.addEventListener('input',e=>{
   if(next){const p=S.projects.find(x=>x.id===next.dataset.projectNext);if(p){p.next=next.value.slice(0,120);save()}}
 });
 main.addEventListener('click',e=>{
+  const shoppingDone=e.target.closest('[data-shopping-done]');
+  if(shoppingDone){const item=S.shopping.find(x=>x.id===shoppingDone.dataset.shoppingDone);if(item){item.done=!item.done;save();render()}return}
+  const shoppingDelete=e.target.closest('[data-shopping-delete]');
+  if(shoppingDelete){S.shopping=S.shopping.filter(x=>x.id!==shoppingDelete.dataset.shoppingDelete);save();render();return}
   const done=e.target.closest('[data-home-done]');
   if(done){
     const task=S.homeTasks.find(t=>t.id===done.dataset.homeDone);
@@ -1357,7 +1393,7 @@ sr.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(_){fb()}return}
     if(d.act==='restore'){
       try{const p=JSON.parse($('#s-restore').value);if(!p||!Array.isArray(p.blocks))throw 0;
-        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{};S.meals=p.meals&&typeof p.meals==='object'?p.meals:{};S.homeTasks=Array.isArray(p.homeTasks)?p.homeTasks:[];S.projects=Array.isArray(p.projects)?p.projects:[]});closeSheet()}
+        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{};S.meals=p.meals&&typeof p.meals==='object'?p.meals:{};S.homeTasks=Array.isArray(p.homeTasks)?p.homeTasks:[];S.projects=Array.isArray(p.projects)?p.projects:[];S.shopping=Array.isArray(p.shopping)?p.shopping:[]});closeSheet()}
       catch(_){toast("That text isn't a Meridian backup")}
       return}
     return;
