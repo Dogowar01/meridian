@@ -27,6 +27,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Add three date-specific daily priorities, with completion tracking and automatic inclusion in existing backup data.
 - [x] Add a simple daily meal planner for breakfast, lunch, and dinner, saved by date and included in backups.
 - [x] Add household tasks with one-off, daily, weekly, and monthly recurrence, completion tracking, and backup support.
+- [x] Add a persistent shopping list with check-off and remove controls, included in backups.
 
 ### Stage 3 — personal interests
 - [x] Add a simple home for writing, photography, studio work, hobbies, and longer-running projects.
