@@ -63,3 +63,8 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] Reorder Glance in 2.1.4: place Today's agenda and Where the day goes directly below weather, ahead of priorities and other personal sections.
 
 - [x] Refine the daylight colour system in 2.1.5: replace flat bright blue-white with an atmospheric blue-hour pearl palette, muted lavender haze, softer surfaces, and restrained Tokyo pink/cyan accents; retain weather-specific variations and preserve the dark night theme.
+
+- [x] Add a daily briefing card with next commitment, free time, schedule count, priority completion and household task progress.
+- [x] Add a weekly overview pulse with total planned/available time, busiest day, per-day activity bars and overflow warnings in both week layouts.
+- [x] Add project status counts/completion progress and a visible overdue household-task count.
+- [ ] Reliable iPhone push reminders remain a separate backend task; do not simulate background delivery in the static GitHub Pages app.
