@@ -12,6 +12,10 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - Browser-local storage with backup and restore.
 - Installable PWA served through GitHub Pages.
 
+## Visual identity
+- [x] Establish a distinctive Signal9-inspired editorial interface: warm ivory and deep slate, restrained burnt-orange accents, elegant display typography, refined card depth, and automatic dark-night palette.
+- [x] Rework the dashboard, planner surfaces, controls, forms, and mobile layout to use one coherent visual system.
+
 ## Development stages
 
 ### Stage 1 — reliability and foundation
@@ -38,7 +42,8 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Fix flexible block dragging so a moved block is anchored at its dropped time and stays there.
 - [x] Refine Today dashboard spacing, card hierarchy, and project scheduling controls.
 - [x] Apply visible weather-responsive colour atmospheres to the full daytime app background, with a distinct automatic night background; place the final background override after the main stylesheet so its background cannot be reset.
-- [x] Add a restrained visual refinement pass: richer display typography, layered surfaces, subtle glows, clearer active states, and softer depth.
+- [x] Add an initial restrained visual refinement pass.
+- [x] Deliver a larger 2.0 visual redesign with a cohesive Signal9-inspired editorial design system and day/night palettes.
 - [ ] Test desktop and phone layouts.
 - [ ] Verify day/night transitions and weather palette changes in live conditions.
 - [ ] Check keyboard, touch, accessibility, and offline behaviour.
