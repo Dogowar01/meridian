@@ -1251,6 +1251,45 @@ body::before{z-index:0}
   .fab:active{transform:translateY(2px)}
 }
 
+
+/* 2.2.2 — legible masthead and soft, naturally fading shadows. */
+.top{
+ background-color:#202529!important;
+ background-image:
+  linear-gradient(112deg,rgba(255,255,255,.055),transparent 48%),
+  radial-gradient(ellipse at 12% 0%,rgba(231,165,30,.16),transparent 58%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)!important;
+ color:#f4eee3!important;
+ border-bottom:3px solid #e7a51e!important;
+ box-shadow:0 5px 12px rgba(24,27,28,.16),0 14px 30px rgba(24,27,28,.10)!important;
+}
+.top .title{color:#f5efe4!important;text-shadow:0 1px 0 rgba(0,0,0,.32),0 3px 12px rgba(0,0,0,.22)!important}
+.top .sub{color:#d0c9bc!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+.top .brand{color:#efb83e!important}
+.top .ver{color:#c7c0b4!important}
+.top .btn{box-shadow:0 2px 5px rgba(0,0,0,.22),0 7px 15px rgba(0,0,0,.14)!important}
+.top .seg{box-shadow:inset 0 2px 5px rgba(0,0,0,.36),0 2px 7px rgba(0,0,0,.18)!important}
+.top .seg button[aria-pressed="true"]{box-shadow:inset 0 1px rgba(255,255,255,.38),0 2px 5px rgba(0,0,0,.20)!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue{
+ box-shadow:0 2px 5px rgba(35,32,27,.07),0 8px 18px rgba(35,32,27,.10),0 18px 38px rgba(35,32,27,.07),inset 0 1px rgba(255,255,255,.62)!important;
+}
+.nn{box-shadow:0 2px 4px rgba(30,29,26,.12),0 9px 20px rgba(30,29,26,.12)!important}
+.nn>button{box-shadow:inset 0 1px rgba(255,255,255,.7)!important}
+.nn>button:nth-child(2){box-shadow:inset 0 1px rgba(255,255,255,.12),inset 0 -12px 24px rgba(0,0,0,.22)!important}
+.weather-card{
+ box-shadow:0 2px 5px rgba(35,32,27,.07),0 9px 20px rgba(35,32,27,.11),0 20px 42px rgba(35,32,27,.08),inset 0 1px rgba(255,255,255,.58)!important;
+}
+.blk{box-shadow:0 1px 3px rgba(24,25,24,.12),0 5px 12px rgba(24,25,24,.14),inset 0 1px rgba(255,255,255,.26)!important}
+.sheet{box-shadow:0 -5px 12px rgba(20,20,18,.12),0 -16px 38px rgba(20,20,18,.22)!important}
+.primary,.fab{box-shadow:0 2px 5px rgba(28,28,26,.14),0 8px 18px rgba(28,28,26,.20),inset 0 1px rgba(255,255,255,.38)!important}
+.banner{box-shadow:0 2px 5px rgba(38,34,28,.07),0 8px 18px rgba(38,34,28,.10)!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
+:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue{
+ box-shadow:0 2px 5px rgba(0,0,0,.16),0 9px 20px rgba(0,0,0,.24),0 22px 42px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.055)!important;
+}
+@media(max-width:620px){.top{background-color:#202529!important}}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2060,7 +2099,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.2.1';
+const VERSION='2.2.2';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
