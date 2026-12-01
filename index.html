@@ -11,10 +11,10 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;background:#0a1120}[hidden]{display:none!important}/* Full-app atmosphere: the weather colours tint the whole daytime canvas; after sunset it becomes a quiet night scene. */
+<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}[hidden]{display:none!important}/* Full-app atmosphere: the weather colours tint the whole daytime canvas; after sunset it becomes a quiet night scene. */
 :root{--app-backdrop:linear-gradient(145deg,#101b2c 0%,#0a1120 58%,#101426 100%)}
-:root[data-period="day"]{--app-backdrop:radial-gradient(ellipse 95% 58% at 12% 0%,var(--day-glow),transparent 72%),radial-gradient(ellipse 72% 60% at 100% 78%,var(--day-haze),transparent 75%),linear-gradient(145deg,var(--day-base),#0b1423 70%)}
-:root[data-period="night"]{--app-backdrop:radial-gradient(ellipse 78% 55% at 86% 0%,rgba(91,111,190,.22),transparent 72%),radial-gradient(ellipse 70% 65% at 0% 100%,rgba(39,67,116,.16),transparent 75%),linear-gradient(145deg,#080f20 0%,#070d19 55%,#0b1020 100%)}
+:root[data-period="day"]{--app-backdrop:radial-gradient(ellipse 110% 75% at 8% 0%,var(--day-glow),transparent 68%),radial-gradient(ellipse 90% 75% at 100% 85%,var(--day-haze),transparent 70%),linear-gradient(145deg,var(--day-base),#0b1423 78%)}
+:root[data-period="night"]{--app-backdrop:radial-gradient(ellipse 100% 72% at 88% 0%,rgba(91,111,190,.30),transparent 68%),radial-gradient(ellipse 85% 75% at 0% 100%,rgba(39,67,116,.24),transparent 70%),linear-gradient(145deg,#080f20 0%,#070d19 55%,#0b1020 100%)}
 :root[data-period="day"][data-weather="sunny"]{--day-base:#242033;--day-glow:rgba(224,157,67,.38);--day-haze:rgba(203,131,64,.16)}
 :root[data-period="day"][data-weather="cloudy"]{--day-base:#182638;--day-glow:rgba(113,151,180,.32);--day-haze:rgba(115,143,166,.17)}
 :root[data-period="day"][data-weather="mist"]{--day-base:#202a35;--day-glow:rgba(174,190,199,.30);--day-haze:rgba(153,171,183,.17)}
@@ -690,7 +690,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.9.2';
+const VERSION='1.9.3';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
