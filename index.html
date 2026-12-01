@@ -11,7 +11,23 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;background:#0a1120}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;background:#0a1120}[hidden]{display:none!important}/* Weather-responsive atmosphere and calm dashboard polish */
+:root{--weather-wash:rgba(224,177,91,.075);--weather-edge:rgba(224,177,91,.22)}
+:root[data-weather="sunny"]{--weather-wash:rgba(244,190,92,.12);--weather-edge:rgba(244,190,92,.34)}
+:root[data-weather="cloudy"]{--weather-wash:rgba(143,169,190,.10);--weather-edge:rgba(143,169,190,.28)}
+:root[data-weather="mist"]{--weather-wash:rgba(174,184,190,.10);--weather-edge:rgba(174,184,190,.25)}
+:root[data-weather="rain"]{--weather-wash:rgba(91,157,190,.13);--weather-edge:rgba(91,157,190,.34)}
+:root[data-weather="snow"]{--weather-wash:rgba(174,204,222,.13);--weather-edge:rgba(174,204,222,.34)}
+:root[data-weather="storm"]{--weather-wash:rgba(139,123,184,.14);--weather-edge:rgba(139,123,184,.34)}
+.weather-card{background:linear-gradient(118deg,var(--weather-wash),var(--surface) 76%);border-color:var(--weather-edge);transition:background .5s,border-color .5s}
+.weather-card::after{border-color:var(--weather-edge);box-shadow:0 0 0 18px var(--weather-wash),0 0 0 38px color-mix(in srgb,var(--weather-wash) 45%,transparent)}
+.glance{gap:22px}.gcol{gap:22px}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{box-shadow:0 5px 18px rgba(0,0,0,.10);border-color:color-mix(in srgb,var(--line2) 72%,transparent)}
+.gsec h3{letter-spacing:.13em}
+.project-schedule{justify-self:start;min-height:36px;padding:6px 11px;border:1px solid color-mix(in srgb,var(--verd) 40%,var(--line2));border-radius:8px;background:color-mix(in srgb,var(--verd) 8%,var(--surface));color:var(--fg);font:600 12px var(--text);cursor:pointer}
+.project-schedule:hover{box-shadow:0 0 16px -7px var(--verd);border-color:var(--verd)}
+@media(max-width:620px){.glance{gap:18px}.gcol{gap:18px}.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:14px}.project-schedule{min-height:42px}}
+</style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -660,7 +676,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.8.2';
+const VERSION='1.9.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -727,6 +743,12 @@ function weatherInfo(code){
   if(c===85||c===86)return['Snow showers','🌨'];
   if(c>=95)return['Thunderstorms','⛈'];
   return['Conditions unavailable','◌'];
+}
+function applyWeatherTheme(){
+  const code=Number(WEATHER.data?.current?.weather_code ?? WEATHER.data?.daily?.weather_code?.[0]);
+  let theme='neutral';
+  if(code===0||code===1)theme='sunny';else if(code===2||code===3)theme='cloudy';else if(code===45||code===48)theme='mist';else if((code>=51&&code<=67)||(code>=80&&code<=82))theme='rain';else if(code>=71&&code<=86)theme='snow';else if(code>=95)theme='storm';
+  document.documentElement.dataset.weather=theme;
 }
 function weatherHTML(){
   const d=WEATHER.data;
@@ -879,6 +901,7 @@ let tt;function toast(msg,canUndo){const t=$('#toast');t.innerHTML=`<span>${esc(
 /* ---------- render ---------- */
 function render(){
   if(drag&&drag.active)return;
+  applyWeatherTheme();
   renderTop();
   const m=$('#main');
   const hasSample=S.blocks.some(b=>b.sample);
@@ -1018,7 +1041,8 @@ function projectsHTML(){
   let h=`<section class="project-card" aria-label="My projects"><h3>My projects &amp; interests</h3><div class="project-list">`;
   if(!projects.length)h+=`<div class="project-empty">Keep your writing, photography, studio work and hobbies moving one small step at a time.</div>`;
   projects.forEach(p=>{
-    h+=`<div class="project-row" data-project-row="${esc(p.id)}"><div><div class="project-title">${esc(p.title)}</div><div class="project-area">${esc(p.area||'Other')}</div></div><select class="project-state" data-project-status="${esc(p.id)}" aria-label="Status for ${esc(p.title)}"><option value="active"${p.status==='active'?' selected':''}>Active</option><option value="paused"${p.status==='paused'?' selected':''}>Paused</option><option value="done">Completed</option></select><input class="project-next" type="text" maxlength="120" data-project-next="${esc(p.id)}" value="${esc(p.next||'')}" placeholder="Next small step…" aria-label="Next step for ${esc(p.title)}"></div>`;
+    const cat=({'Writing':'writing','Signal9 Studio':'studio','Photography':'studio','Apps':'apps','Home & garden':'home','Hobbies':'hobbies','Other':'life'})[p.area]||'life';
+    h+=`<div class="project-row" data-project-row="${esc(p.id)}"><div><div class="project-title">${esc(p.title)}</div><div class="project-area">${esc(p.area||'Other')}</div></div><select class="project-state" data-project-status="${esc(p.id)}" aria-label="Status for ${esc(p.title)}"><option value="active"${p.status==='active'?' selected':''}>Active</option><option value="paused"${p.status==='paused'?' selected':''}>Paused</option><option value="done"${p.status==='done'?' selected':''}>Completed</option></select><input class="project-next" type="text" maxlength="120" data-project-next="${esc(p.id)}" value="${esc(p.next||'')}" placeholder="Next small step…" aria-label="Next step for ${esc(p.title)}">${p.next&&p.status!=='done'? `<button class="project-schedule" type="button" data-project-schedule="${esc(p.id)}" data-project-cat="${cat}">＋ Schedule next step</button>` : ''}</div>`;
   });
   h+=`</div><form class="project-add" id="project-add-form" data-project-form><input class="inp" name="title" maxlength="80" placeholder="Add a project or interest…" aria-label="Project name" required><select class="inp" name="area" aria-label="Project area"><option>Writing</option><option>Signal9 Studio</option><option>Photography</option><option>Apps</option><option>Home &amp; garden</option><option>Hobbies</option><option>Other</option></select></form><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn" type="submit" form="project-add-form">Add project</button></div></section>`;
   return h;
@@ -1243,6 +1267,12 @@ main.addEventListener('input',e=>{
   }
 });
 main.addEventListener('click',e=>{
+  const projectSchedule=e.target.closest('[data-project-schedule]');
+  if(projectSchedule){
+    const project=S.projects.find(x=>x.id===projectSchedule.dataset.projectSchedule);
+    if(project&&project.next&&project.next.trim())openNew({date:UI.date,type:'flex',title:project.next.trim(),cat:projectSchedule.dataset.projectCat||'life'});
+    return;
+  }
   const shoppingDone=e.target.closest('[data-shopping-done]');
   if(shoppingDone){const item=S.shopping.find(x=>x.id===shoppingDone.dataset.shoppingDone);if(item){item.done=!item.done;save();render()}return}
   const shoppingDelete=e.target.closest('[data-shopping-delete]');
@@ -1318,7 +1348,7 @@ function openBlock(id,date){
 function defStart(date){return date===todayS()?Math.min(1425,Math.ceil(nowMin()/15)*15):S.settings.start}
 function openNew(o){
   UI.sheet={kind:'block',isNew:true,date:o.date,scope:'all',err:'',
-    f:{title:'',type:o.type||'fixed',cat:'writing',date:o.date,start:o.start??defStart(o.date),dur:60,repeat:'none',notes:''}};
+    f:{title:o.title||'',type:o.type||'fixed',cat:o.cat||'writing',date:o.date,start:o.start??defStart(o.date),dur:60,repeat:'none',notes:''}};
   renderSheet();setTimeout(()=>{const t=$('#f-title');t&&t.focus()},60);
 }
 function closeSheet(){UI.sheet=null;$('#sheetRoot').innerHTML=''}
