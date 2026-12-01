@@ -25,7 +25,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Add a local weather summary to the Today dashboard (Grindelwald, Tasmania).
 - [x] Evolve the Glance screen with a clearer Today dashboard structure, local weather, and daily priorities.
 - [x] Add three date-specific daily priorities, with completion tracking and automatic inclusion in existing backup data.
-- [ ] Add meals for breakfast, lunch, and dinner.
+- [x] Add a simple daily meal planner for breakfast, lunch, and dinner, saved by date and included in backups.
 - [ ] Add household tasks and recurring maintenance.
 
 ### Stage 3 — personal interests
