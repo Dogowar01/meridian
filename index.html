@@ -2384,6 +2384,14 @@ body::before{display:none!important}
 }
 
 </style>
+<style id="meridian-focused-glance">
+
+/* 3.1.1 — quieter landing page: timetable and time budget lead. */
+.brief-metrics-core{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:430px!important;gap:18px!important}
+.brief-metrics-core>div{padding-right:12px!important}
+.brief-metrics-core b{font-size:clamp(25px,5vw,32px)!important}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2436,7 +2444,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='3.1.0';
+const VERSION='3.1.1';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -2862,13 +2870,10 @@ function prioritiesHTML(date){
 
 function briefingHTML(date,sch,its){
   const isT=date===todayS(),n=nowMin(),ss=stats(date,sch);
-  const rows=Array.isArray(S.priorities[date])?S.priorities[date]:[];
-  const pc=rows.filter(x=>x&&String(x.text||'').trim()).length,pd0=rows.filter(x=>x&&x.done&&String(x.text||'').trim()).length;
-  const due=S.homeTasks.filter(t=>homeTaskDue(t,date)),hd=due.filter(t=>t.doneOn===date).length;
   const next=its.find(x=>!x.done&&(!isT||x.end>n));
   const title=next?(isT&&next.start<=n?'In progress':`Next: ${esc(next.b.title)}`):(sch.overflow.length?'Some tasks need room':'A clear run ahead');
   const detail=next?`${fmtT(next.start)}–${fmtT(next.end)} · ${esc(next.b.title)}`:sch.overflow.length?'Flexible tasks remain unscheduled':'Nothing else is on the timetable';
-  return `<section class="brief-card" aria-label="Daily briefing"><div class="brief-top"><span class="brief-kicker">THE DAY AHEAD</span><span class="brief-date">${isT?'Your daily briefing':pd(date).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}</span></div><div class="brief-focus"><div class="brief-focus-title">${title}</div><div class="brief-focus-detail">${detail}</div></div><div class="brief-metrics"><div><b>${fmtDur(ss.free)}</b><span>free time</span></div><div><b>${its.length}</b><span>scheduled</span></div><div><b>${pd0}/${pc||3}</b><span>priorities</span></div><div><b>${hd}/${due.length}</b><span>home tasks</span></div></div>${sch.overflow.length?`<div class="brief-warning">${sch.overflow.length} flexible task${sch.overflow.length===1?'':'s'} could not fit into the working day.</div>`:''}</section>`;
+  return `<section class="brief-card" aria-label="Daily briefing"><div class="brief-top"><span class="brief-kicker">THE DAY AHEAD</span><span class="brief-date">${isT?'Your daily briefing':pd(date).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}</span></div><div class="brief-focus"><div class="brief-focus-title">${title}</div><div class="brief-focus-detail">${detail}</div></div><div class="brief-metrics brief-metrics-core"><div><b>${fmtDur(ss.free)}</b><span>free time</span></div><div><b>${its.length}</b><span>scheduled</span></div></div>${sch.overflow.length?`<div class="brief-warning">${sch.overflow.length} flexible task${sch.overflow.length===1?'':'s'} could not fit into the working day.</div>`:''}</section>`;
 }
 function glanceHTML(date){
   const sch=schedule(date),its=sch.items.slice().sort((a,b)=>a.start-b.start),isT=date===todayS(),n=nowMin(),st=S.settings;
@@ -2906,11 +2911,7 @@ function glanceHTML(date){
     h+=`<section class="gsec"><h3><span>Where the day goes</span></h3><div class="stack">${dayCats.map(k=>`<i style="--c:var(${k.v});flex:${k.min}"></i>`).join('')}</div>`+
       `<div class="legend">${dayCats.map(k=>`<span style="--c:var(${k.v})">${k.name} <b>${fmtDur(k.min)}</b></span>`).join('')}</div></section>`;
   }
-  if(isT)h+=prioritiesHTML(date);
-  if(isT)h+=mealsHTML(date);
-  if(isT)h+=homeTasksHTML(date);
   if(isT)h+=projectsHTML();
-  if(isT)h+=shoppingHTML();
   h+='</div><div class="gcol">';
   /* week strip */
   const ws=weekStart(date),days=[...Array(7)].map((_,i)=>addDays(ws,i)),schs=days.map(schedule);
