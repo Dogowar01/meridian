@@ -80,3 +80,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] 2.3.1 fix material stylesheet cascade placement: move the material overrides after the complete original stylesheet so later legacy rules cannot overwrite them; retain the four precached texture assets and existing user data.
 
 - [x] 2.3.2 replace feTurbulence-dependent SVG textures with explicit vector grain, paper fibres, concrete pores/cracks, graphite scratches and oxide flecks so texture marks render consistently in iOS Safari; increase texture visibility and tile scale.
+
+- [x] 3.0.0 Signal9 Field Journal visual redesign. Research-informed editorial hierarchy, restrained colour roles, strong readable type, flat graphic surfaces and one confident vermilion accent. Remove all generated texture overlays and material simulation; no gradients or fake paper/concrete/metal. Warm chalk day theme, deep ink night theme, mineral teal weather panel, clear Now/Next contrast. Existing application logic and meridian.v1 storage key preserved. Prior texture assets are no longer used or precached.
