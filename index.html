@@ -1030,6 +1030,24 @@ body{background-image:var(--app-backdrop)!important}
 .project-progress{height:4px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}.project-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--verd),var(--plum));border-radius:8px}
 :root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse{background:linear-gradient(145deg,#242e3a,#1b242e);box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
 @media(max-width:420px){.brief-card,.week-pulse{padding:13px}.brief-metrics,.week-pulse-metrics{gap:6px}.brief-metrics b,.week-pulse-metrics b{font-size:16px}.brief-metrics span,.week-pulse-metrics span{font-size:9px}.project-summary{gap:12px}}
+
+/* 2.1.7 — keep the page canvas painted to the iPhone viewport and trim excess tail space. */
+html{
+  min-height:100%;
+  background-color:var(--bg)!important;
+  background-image:var(--app-backdrop)!important;
+  background-attachment:scroll!important;
+}
+body{
+  min-height:100vh;
+  min-height:100svh;
+  background-color:var(--bg)!important;
+  background-image:var(--app-backdrop)!important;
+  background-attachment:scroll!important;
+}
+@supports(min-height:100dvh){body{min-height:100dvh}}
+.stage{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1691,7 +1709,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.6';
+const VERSION='2.1.7';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
