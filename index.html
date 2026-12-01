@@ -1007,6 +1007,29 @@ body{background-image:var(--app-backdrop)!important}
 }
 :root[data-period="day"][data-weather="neutral"]{--day-glow:rgba(108,160,207,.34);--day-haze:rgba(172,139,197,.22)}
 
+
+/* 2.1.6 — daily briefing, weekly pulse and clearer progress signals. */
+.brief-card,.week-pulse{padding:16px;border:1px solid color-mix(in srgb,var(--line2) 65%,transparent);border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,var(--verd) 4%),var(--surface));box-shadow:0 9px 24px rgba(31,47,68,.075),inset 0 1px 0 rgba(255,255,255,.65)}
+.brief-top,.week-pulse-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font:600 10px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.brief-date,.week-pulse-head b{font:500 11px var(--text);letter-spacing:0}
+.brief-focus{padding:13px 0 12px;border-bottom:1px solid var(--line)}
+.brief-focus-title{font:400 clamp(19px,4vw,24px) var(--display);color:var(--fg);line-height:1.15}
+.brief-focus-detail{margin-top:4px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.brief-metrics,.week-pulse-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:12px}
+.brief-metrics div,.week-pulse-metrics div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brief-metrics b,.week-pulse-metrics b{font:500 18px var(--display);color:var(--fg);overflow-wrap:anywhere}
+.brief-metrics span,.week-pulse-metrics span{font-size:10px;color:var(--muted)}
+.brief-warning,.week-pulse-warning{margin:11px 0 0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--rose) 11%,var(--surface));color:var(--rose);font-size:12px}
+.week-pulse{margin-bottom:16px}.week-pulse-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.week-pulse-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:13px}
+.week-pulse-bars button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:11px var(--mono);padding:3px;min-width:0}
+.week-pulse-bars i{display:block;width:100%;height:5px;background:var(--line);border-radius:8px;overflow:hidden}
+.week-pulse-bars em{display:block;height:100%;background:linear-gradient(90deg,var(--verd),var(--plum));border-radius:8px}
+.project-summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}.project-summary div{display:flex;align-items:baseline;gap:5px}
+.project-summary b{font:500 18px var(--display);color:var(--fg)}.project-summary span{font-size:11px;color:var(--muted)}
+.project-progress{height:4px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}.project-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--verd),var(--plum));border-radius:8px}
+:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse{background:linear-gradient(145deg,#242e3a,#1b242e);box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
+@media(max-width:420px){.brief-card,.week-pulse{padding:13px}.brief-metrics,.week-pulse-metrics{gap:6px}.brief-metrics b,.week-pulse-metrics b{font-size:16px}.brief-metrics span,.week-pulse-metrics span{font-size:9px}.project-summary{gap:12px}}
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1668,7 +1691,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.5';
+const VERSION='2.1.6';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -1976,13 +1999,20 @@ function queueHTML(date,sch){
   h+=`<div class="q-actions"><button class="btn" data-act="addflex">+ Flexible block</button>${ov?`<button class="btn" data-act="unfit">Move ${ov} unfitted to tomorrow</button>`:''}</div>`;
   return h+'</div></section>';
 }
+function weekPulseHTML(date){
+  const ws=weekStart(date),days=[...Array(7)].map((_,i)=>addDays(ws,i));
+  const totals=days.map(d=>{const sc=schedule(d);return{date:d,total:sc.items.reduce((a,x)=>a+x.end-x.start,0),free:stats(d,sc).free,count:sc.items.length,overflow:sc.overflow.length}});
+  const planned=totals.reduce((a,x)=>a+x.total,0),busiest=totals.reduce((a,x)=>x.total>a.total?x:a,totals[0]);
+  const active=totals.filter(x=>x.count).length,overflow=totals.reduce((a,x)=>a+x.overflow,0),max=Math.max(1,...totals.map(x=>x.total));
+  return `<section class="week-pulse" aria-label="Weekly overview"><div class="week-pulse-head"><span>WEEKLY OVERVIEW</span><b>${active}/7 active days</b></div><div class="week-pulse-metrics"><div><b>${fmtDur(planned)}</b><span>planned</span></div><div><b>${fmtDur(totals.reduce((a,x)=>a+x.free,0))}</b><span>available</span></div><div><b>${busiest.total?pd(busiest.date).toLocaleDateString('en-AU',{weekday:'short'}):'—'}</b><span>busiest day</span></div></div>${overflow?`<p class="week-pulse-warning">${overflow} flexible task${overflow===1?'':'s'} need more room this week.</p>`:''}<div class="week-pulse-bars">${totals.map(x=>`<button data-act="day" data-date="${x.date}" aria-label="${pd(x.date).toLocaleDateString('en-AU',{weekday:'long'})}: ${fmtDur(x.total)} planned"><span>${pd(x.date).toLocaleDateString('en-AU',{weekday:'narrow'})}</span><i><em style="width:${x.total/max*100}%"></em></i></button>`).join('')}</div></section>`;
+}
 function weekHTML(date){
   const ws=weekStart(date),days=[...Array(7)].map((_,i)=>addDays(ws,i)),schs=days.map(schedule),today=todayS();
   let r0=S.settings.start,r1=S.settings.end;
   schs.forEach(s=>s.items.forEach(x=>{r0=Math.min(r0,x.start);r1=Math.max(r1,x.end)}));
   r0=Math.floor(r0/60)*60;r1=Math.min(1440,Math.ceil(r1/60)*60);
   const sc=0.8,H=(r1-r0)*sc,names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  let h='<div class="week"><div class="wgrid whead"><div></div>';
+  let h=weekPulseHTML(date)+'<div class="week"><div class="wgrid whead"><div></div>';
   days.forEach((d,i)=>{const s=stats(d,schs[i]);h+=`<button class="wh${d===today?' today':''}${d===UI.date?' sel':''}" data-act="day" data-date="${d}"><span>${names[i].toUpperCase()}</span><b>${pd(d).getDate()}</b><em>${s.fixed+s.flex?fmtDur(s.fixed+s.flex):'·'}</em></button>`});
   h+=`</div><div class="wgrid wbody" style="height:${H}px;--hh:${60*sc}px"><div class="wgut">`;
   for(let m=r0;m<r1;m+=60)h+=`<span style="top:${(m-r0)*sc}px">${S.settings.h24?pad(m/60):fmtHr(m/60).replace(' ','')}</span>`;
@@ -1996,7 +2026,7 @@ function weekHTML(date){
   return h+'</div></div>';
 }
 function weekListHTML(date){
-  const ws=weekStart(date),today=todayS(),n=nowMin();let h='<div class="wlist">';
+  const ws=weekStart(date),today=todayS(),n=nowMin();let h=weekPulseHTML(date)+'<div class="wlist">';
   for(let i=0;i<7;i++){
     const d=addDays(ws,i),sch=schedule(d),its=sch.items.slice().sort((a,b)=>a.start-b.start),tot=its.reduce((a,x)=>a+x.end-x.start,0),dd=pd(d);
     h+=`<section class="wday${d===today?' today':''}"><button class="wday-h" data-act="day" data-date="${d}"><span class="wd-name">${d===today?'Today':dd.toLocaleDateString('en-AU',{weekday:'long'})}</span><span class="wd-date">${dd.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}</span><span class="wd-tot">${tot?fmtDur(tot):''}</span></button><div class="ag">`;
@@ -2034,7 +2064,8 @@ function shoppingHTML(){
 
 function projectsHTML(){
   const projects=S.projects;
-  let h=`<section class="project-card" aria-label="My projects"><h3>My projects &amp; interests</h3><div class="project-list">`;
+  const active=projects.filter(p=>p.status==='active').length,paused=projects.filter(p=>p.status==='paused').length,done=projects.filter(p=>p.status==='done').length,total=projects.length;
+  let h=`<section class="project-card" aria-label="My projects"><div class="project-summary"><div><b>${active}</b><span>active</span></div><div><b>${paused}</b><span>paused</span></div><div><b>${done}</b><span>completed</span></div></div><div class="project-progress" role="img" aria-label="${done} of ${total} projects completed"><i style="width:${total?done/total*100:0}%"></i></div><h3>My projects &amp; interests</h3><div class="project-list">`;
   if(!projects.length)h+=`<div class="project-empty">Keep your writing, photography, studio work and hobbies moving one small step at a time.</div>`;
   projects.forEach(p=>{
     const cat=({'Writing':'writing','Signal9 Studio':'studio','Photography':'studio','Apps':'apps','Home & garden':'home','Hobbies':'hobbies','Other':'life'})[p.area]||'life';
@@ -2054,7 +2085,8 @@ function homeTaskDue(task,date){
 function homeTasksHTML(date){
   const tasks=S.homeTasks.filter(t=>homeTaskDue(t,date)).sort((a,b)=>(a.doneOn===date)-(b.doneOn===date)||a.title.localeCompare(b.title));
   const done=tasks.filter(t=>t.doneOn===date).length;
-  let h=`<section class="home-card" aria-label="Household tasks"><div class="home-head"><h3>Home &amp; maintenance</h3><span>${done}/${tasks.length} done</span></div><div class="home-list">`;
+  const overdueCount=S.homeTasks.filter(t=>t.repeat==='none'&&t.due<date&&(!t.doneOn||t.doneOn!==date)).length;
+  let h=`<section class="home-card" aria-label="Household tasks"><div class="home-head"><h3>Home &amp; maintenance</h3><span>${done}/${tasks.length} done${overdueCount?` · ${overdueCount} overdue`:''}</span></div><div class="home-list">`;
   if(!tasks.length)h+=`<div class="home-empty">Nothing due today. Add a cleaning, gardening or maintenance task below.</div>`;
   tasks.forEach(t=>{
     const complete=t.doneOn===date,overdue=t.repeat==='none'&&t.due<date&&!complete;
@@ -2083,6 +2115,16 @@ function prioritiesHTML(date){
   return h+'</div><div class="priority-foot">Keep it to three. These are your intentions, separate from the timetable.</div></section>';
 }
 
+function briefingHTML(date,sch,its){
+  const isT=date===todayS(),n=nowMin(),ss=stats(date,sch);
+  const rows=Array.isArray(S.priorities[date])?S.priorities[date]:[];
+  const pc=rows.filter(x=>x&&String(x.text||'').trim()).length,pd0=rows.filter(x=>x&&x.done&&String(x.text||'').trim()).length;
+  const due=S.homeTasks.filter(t=>homeTaskDue(t,date)),hd=due.filter(t=>t.doneOn===date).length;
+  const next=its.find(x=>!x.done&&(!isT||x.end>n));
+  const title=next?(isT&&next.start<=n?'In progress':`Next: ${esc(next.b.title)}`):(sch.overflow.length?'Some tasks need room':'A clear run ahead');
+  const detail=next?`${fmtT(next.start)}–${fmtT(next.end)} · ${esc(next.b.title)}`:sch.overflow.length?'Flexible tasks remain unscheduled':'Nothing else is on the timetable';
+  return `<section class="brief-card" aria-label="Daily briefing"><div class="brief-top"><span class="brief-kicker">THE DAY AHEAD</span><span class="brief-date">${isT?'Your daily briefing':pd(date).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}</span></div><div class="brief-focus"><div class="brief-focus-title">${title}</div><div class="brief-focus-detail">${detail}</div></div><div class="brief-metrics"><div><b>${fmtDur(ss.free)}</b><span>free time</span></div><div><b>${its.length}</b><span>scheduled</span></div><div><b>${pd0}/${pc||3}</b><span>priorities</span></div><div><b>${hd}/${due.length}</b><span>home tasks</span></div></div>${sch.overflow.length?`<div class="brief-warning">${sch.overflow.length} flexible task${sch.overflow.length===1?'':'s'} could not fit into the working day.</div>`:''}</section>`;
+}
 function glanceHTML(date){
   const sch=schedule(date),its=sch.items.slice().sort((a,b)=>a.start-b.start),isT=date===todayS(),n=nowMin(),st=S.settings;
   const cur=isT?its.find(x=>!x.done&&n>=x.start&&n<x.end):null;
@@ -2100,6 +2142,7 @@ function glanceHTML(date){
   else h+=`<button disabled><span class="lab">${isT?'Next':'First up'}</span><span class="big idle">Nothing</span><span class="det">${isT?'the rest of the day is clear':'nothing planned'}</span></button>`;
   h+='</div></section>';
   if(isT)h+=weatherHTML();
+  h+=briefingHTML(date,sch,its);
   /* Keep today's schedule and time-allocation summary together near the top of Glance. */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
