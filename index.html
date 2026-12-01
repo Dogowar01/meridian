@@ -1291,103 +1291,6 @@ body::before{z-index:0}
 @media(max-width:620px){.top{background-color:#202529!important}}
 
 
-/* =========================================================
-   MERIDIAN 2.3 — MATERIAL LIBRARY
-   Real SVG texture assets: concrete, paper, graphite and oxide.
-   Low-contrast texture overlays preserve text clarity.
-   ========================================================= */
-:root{
- --texture-concrete:url('./assets/texture-concrete.svg');
- --texture-paper:url('./assets/texture-paper.svg');
- --texture-graphite:url('./assets/texture-graphite.svg');
- --texture-oxide:url('./assets/texture-oxide.svg');
-}
-html,body{
- background-image:var(--texture-concrete),var(--app-backdrop)!important;
- background-repeat:repeat, no-repeat!important;
- background-size:420px 420px,cover!important;
- background-attachment:scroll!important;
-}
-body::before{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:var(--texture-concrete);
- background-size:420px 420px;background-repeat:repeat;
- opacity:.24;mix-blend-mode:multiply;
-}
-.top{
- background-image:
-  var(--texture-graphite),
-  linear-gradient(112deg,rgba(255,255,255,.055),transparent 48%),
-  radial-gradient(ellipse at 12% 0%,rgba(231,165,30,.16),transparent 58%),
-  linear-gradient(135deg,#292e30,#171d20)!important;
- background-size:360px 360px,auto,auto,auto!important;
- background-repeat:repeat,no-repeat,no-repeat,no-repeat!important;
-}
-.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue,.banner{
- background-image:
-  var(--texture-paper),
-  linear-gradient(145deg,rgba(255,255,255,.45),rgba(255,255,255,.08)),
-  linear-gradient(145deg,#eee8dc,#dcd5c8)!important;
- background-size:420px 420px,auto,auto!important;
- background-repeat:repeat,no-repeat,no-repeat!important;
- background-blend-mode:multiply,normal,normal!important;
-}
-.weather-card{
- background-image:
-  var(--texture-paper),
-  linear-gradient(115deg,rgba(232,176,79,.88),rgba(222,211,190,.86) 62%,rgba(94,119,119,.25))!important;
- background-size:420px 420px,cover!important;
- background-repeat:repeat,no-repeat!important;
- background-blend-mode:multiply,normal!important;
-}
-.nn>button:nth-child(2){
- background-image:
-  var(--texture-graphite),
-  linear-gradient(145deg,#35424a,#192329 78%)!important;
- background-size:360px 360px,cover!important;
- background-repeat:repeat,no-repeat!important;
- background-blend-mode:soft-light,normal!important;
-}
-.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
- background-image:
-  var(--texture-oxide),
-  linear-gradient(90deg,#e7a51e 0 56%,#d84d36 56% 78%,#397d88 78%)!important;
- background-size:180px 90px,auto!important;
- background-blend-mode:multiply,normal!important;
-}
-.fab{
- background-image:var(--texture-oxide),linear-gradient(145deg,#e65a43,#bd382e)!important;
- background-size:220px 220px,cover!important;
- background-blend-mode:multiply,normal!important;
-}
-.blk.fixed{
- background-image:var(--texture-oxide),linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 72%,#202327))!important;
- background-size:280px 280px,cover!important;
- background-blend-mode:soft-light,normal!important;
-}
-:root[data-period="night"] html,:root[data-period="night"] body{background-image:var(--texture-concrete),var(--app-backdrop)!important}
-:root[data-period="night"] body::before{opacity:.12;mix-blend-mode:screen}
-:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,
-:root[data-period="night"] .week-pulse,:root[data-period="night"] .priority-card,
-:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
-:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,
-:root[data-period="night"] .queue,:root[data-period="night"] .banner{
- background-image:var(--texture-graphite),linear-gradient(145deg,#2b3234,#202729)!important;
- background-size:360px 360px,cover!important;
- background-blend-mode:soft-light,normal!important;
-}
-:root[data-period="night"] .weather-card{
- background-image:var(--texture-paper),linear-gradient(115deg,#76521d,#504d3d 62%,#293d40)!important;
- background-size:420px 420px,cover!important;
- background-blend-mode:soft-light,normal!important;
-}
-@media(max-width:620px){
- html,body{background-size:360px 360px,cover!important}
- body::before{background-size:360px 360px}
- .glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card{background-size:340px 340px,auto,auto!important}
-}
-@media(prefers-reduced-motion:reduce){.top,.glance .gsec,.weather-card{transition:none!important}}
-
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2145,6 +2048,49 @@ body::before{
 
 </style>
 
+<style id="meridian-material-library">
+
+/* MERIDIAN 2.3.1 — MATERIAL LIBRARY CASCADE FIX.
+   This stylesheet deliberately follows every existing stylesheet. */
+:root{--texture-concrete:url('./assets/texture-concrete.svg');--texture-paper:url('./assets/texture-paper.svg');--texture-graphite:url('./assets/texture-graphite.svg');--texture-oxide:url('./assets/texture-oxide.svg')}
+html,body{background-color:var(--bg)!important}
+body{background-image:var(--texture-concrete),var(--app-backdrop)!important;background-repeat:repeat, no-repeat!important;background-size:360px 360px,cover!important;background-blend-mode:multiply,normal!important}
+.top{
+ background-image:var(--texture-graphite),linear-gradient(135deg,#292e30,#171d20)!important;
+ background-size:360px 360px,cover!important;background-repeat:repeat,no-repeat!important;background-blend-mode:soft-light,normal!important;
+ color:#f2eadc!important
+}
+.top .title{color:#f2eadc!important;text-shadow:0 2px 1px rgba(0,0,0,.5),0 7px 20px rgba(0,0,0,.32)!important}
+.top .sub,.top .ver{color:#c9c0b2!important}
+.top .brand{color:#e9ae39!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue,.banner{
+ background-image:var(--texture-paper),linear-gradient(145deg,#eee8dc,#dcd5c8)!important;
+ background-size:360px 360px,cover!important;background-repeat:repeat,no-repeat!important;background-blend-mode:multiply,normal!important;
+}
+.weather-card{
+ background-image:var(--texture-paper),linear-gradient(115deg,#d4c4a7,#e9e1d2 62%,#aebcba)!important;
+ background-size:360px 360px,cover!important;background-repeat:repeat,no-repeat!important;background-blend-mode:multiply,normal!important;
+}
+.nn>button:nth-child(2){
+ background-image:var(--texture-graphite),linear-gradient(145deg,#35424a,#192329 78%)!important;
+ background-size:360px 360px,cover!important;background-repeat:repeat,no-repeat!important;background-blend-mode:soft-light,normal!important;
+}
+.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+ background-image:var(--texture-oxide),linear-gradient(90deg,#e7a51e 0 56%,#d84d36 56% 78%,#397d88 78%)!important;
+ background-size:180px 90px,auto!important;background-blend-mode:multiply,normal!important;
+}
+.fab{background-image:var(--texture-oxide),linear-gradient(145deg,#e65a43,#bd382e)!important;background-size:220px 220px,cover!important;background-blend-mode:multiply,normal!important}
+.blk.fixed{background-image:var(--texture-oxide),linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 72%,#202327))!important;background-size:280px 280px,cover!important;background-blend-mode:soft-light,normal!important}
+:root[data-period="night"] body{background-image:var(--texture-concrete),var(--app-backdrop)!important;background-blend-mode:screen,normal!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
+:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue,:root[data-period="night"] .banner{
+ background-image:var(--texture-graphite),linear-gradient(145deg,#2b3234,#202729)!important;
+ background-size:360px 360px,cover!important;background-blend-mode:soft-light,normal!important;
+}
+:root[data-period="night"] .weather-card{background-image:var(--texture-paper),linear-gradient(115deg,#76521d,#504d3d 62%,#293d40)!important;background-size:360px 360px,cover!important;background-blend-mode:soft-light,normal!important}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2197,7 +2143,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.3.0';
+const VERSION='2.3.1';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
