@@ -636,6 +636,18 @@ body{font-size:17px;line-height:1.4}
 @media(max-width:420px){.weather-card{padding:14px;gap:10px}.weather-symbol{font-size:32px;width:38px}.weather-place{font-size:10px}.weather-desc{font-size:13px}.weather-range,.weather-rain{font-size:12px}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Final cascade override: the main application stylesheet otherwise resets html/body to solid --bg. */
+html,body{background:var(--app-backdrop)!important;background-attachment:fixed!important}
+body,.top{background-color:transparent!important}
+main,#main,.stage{background:transparent!important}
+:root[data-period="day"][data-weather="sunny"]{--day-base:#30251e;--day-glow:rgba(255,174,64,.62);--day-haze:rgba(239,119,48,.30)}
+:root[data-period="day"][data-weather="cloudy"]{--day-base:#1d3042;--day-glow:rgba(111,166,207,.52);--day-haze:rgba(106,139,174,.30)}
+:root[data-period="day"][data-weather="mist"]{--day-base:#29343d;--day-glow:rgba(195,211,218,.48);--day-haze:rgba(154,177,190,.28)}
+:root[data-period="day"][data-weather="rain"]{--day-base:#102d43;--day-glow:rgba(48,145,198,.58);--day-haze:rgba(38,102,159,.34)}
+:root[data-period="day"][data-weather="snow"]{--day-base:#203b50;--day-glow:rgba(166,220,246,.55);--day-haze:rgba(114,174,212,.32)}
+:root[data-period="day"][data-weather="storm"]{--day-base:#251d3e;--day-glow:rgba(151,112,220,.58);--day-haze:rgba(100,79,177,.34)}
+:root[data-period="day"][data-weather="neutral"]{--day-base:#20354a;--day-glow:rgba(112,167,209,.42);--day-haze:rgba(84,127,170,.24)}
 </style>
 
 </head>
@@ -690,7 +702,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.9.3';
+const VERSION='1.9.4';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
