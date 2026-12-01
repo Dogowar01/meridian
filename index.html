@@ -53,6 +53,7 @@ button{font:inherit;color:inherit}
 .top{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding-block:14px 12px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   border-bottom:1px solid var(--line);background:var(--bg)}
+.ver{color:var(--faint);letter-spacing:.12em;margin-left:6px}
 .brand{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
 .title{font-family:var(--display);font-weight:350;font-size:clamp(23px,4.2vw,32px);letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
 .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:6px;font-variant-numeric:tabular-nums}
@@ -309,7 +310,7 @@ select.inp{padding:8px 10px;width:auto;font-family:var(--mono);font-size:14px}
 <body>
 <header class="top">
   <div>
-    <div class="brand">Meridian</div>
+    <div class="brand">Meridian <span id="ver" class="ver"></span></div>
     <h1 class="title" id="title">Today</h1>
     <div class="sub" id="sub"></div>
   </div>
@@ -355,6 +356,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
+const VERSION='1.1.0';
 
 /* ---------- state ---------- */
 let S=null;
@@ -832,7 +834,7 @@ function settingsHTML(){
       <textarea class="inp" id="s-restore" placeholder="Paste backup text" style="margin-top:8px"></textarea>
       <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="restore">Restore</button></div></div>
     ${S.blocks.some(b=>b.sample)?`<div class="setrow"><p>Sample blocks<small>Remove the example week.</small></p><button class="btn danger" data-act="clearsample">Clear</button></div>`:''}
-  </div><div class="foot-mark">MERIDIAN · SIGNAL9</div>`;
+  </div><div class="foot-mark">MERIDIAN v${VERSION} · SIGNAL9</div>`;
 }
 const sr=$('#sheetRoot');
 sr.addEventListener('input',e=>{
@@ -942,6 +944,8 @@ document.addEventListener('keydown',e=>{
 });
 
 load();render();
+$('#ver').textContent='v'+VERSION;
+try{const seen=localStorage.getItem(KEY+'.ver');if(seen&&seen!==VERSION)setTimeout(()=>toast('Updated to v'+VERSION),600);localStorage.setItem(KEY+'.ver',VERSION)}catch(_){}
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 setInterval(()=>{if(!drag)render()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!drag)render()});
