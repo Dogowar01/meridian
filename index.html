@@ -915,6 +915,98 @@ body{background-image:var(--app-backdrop)!important}
 :root[data-period="day"] .nn>button:nth-child(2) .big{color:#f2f8ff}
 :root[data-period="day"] .nn>button:nth-child(2) .det{color:#c5d5e8}
 
+
+/* 2.1.5 — atmospheric daylight: blue-hour pearl, muted lavender and restrained Tokyo neon. */
+:root[data-period="day"]{
+  color-scheme:light;
+  --bg:#dce5f0;
+  --surface:#f0f3f9;
+  --raise:#e5ebf4;
+  --line:#c7d3e1;
+  --line2:#aebfd1;
+  --fg:#1b2a40;
+  --muted:#5c7088;
+  --faint:#7b8da2;
+  --gold:#c65b9b;
+  --copper:#d45f98;
+  --verd:#16aabd;
+  --rose:#cf668f;
+  --slate:#6686ad;
+  --moss:#6f958d;
+  --plum:#8976aa;
+  --on-accent:#fffaff;
+  --day-base:#26364f;
+  --day-glow:rgba(108,160,207,.34);
+  --day-haze:rgba(172,139,197,.22);
+  --app-backdrop:
+    radial-gradient(ellipse 78% 58% at 8% 0%,rgba(121,177,216,.38),transparent 72%),
+    radial-gradient(ellipse 72% 62% at 100% 82%,rgba(181,145,202,.30),transparent 72%),
+    radial-gradient(ellipse 55% 45% at 48% 100%,rgba(73,151,174,.14),transparent 74%),
+    linear-gradient(145deg,#d3dfed 0%,#e3e6ef 48%,#d8d9e9 100%);
+}
+:root[data-period="day"] .top{
+  background:linear-gradient(180deg,rgba(238,243,250,.82),rgba(224,232,243,.62))!important;
+  border-bottom:1px solid rgba(105,133,165,.20);
+}
+:root[data-period="day"] .glance .gsec,
+:root[data-period="day"] .priority-card,
+:root[data-period="day"] .meal-card,
+:root[data-period="day"] .home-card,
+:root[data-period="day"] .project-card,
+:root[data-period="day"] .shopping-card{
+  background:linear-gradient(145deg,rgba(247,249,253,.94),rgba(230,237,247,.94));
+  border-color:rgba(133,157,184,.42);
+  box-shadow:0 12px 28px rgba(49,69,99,.10),0 2px 6px rgba(49,69,99,.055),inset 0 1px 0 rgba(255,255,255,.86);
+}
+:root[data-period="day"] .weather-card{
+  background:linear-gradient(125deg,rgba(205,225,239,.94),rgba(241,239,249,.94) 72%);
+  border-color:rgba(73,167,188,.58);
+  box-shadow:0 12px 28px rgba(49,69,99,.10),inset 0 1px 0 rgba(255,255,255,.72);
+}
+:root[data-period="day"] .seg{
+  background:rgba(207,219,234,.84);
+  border-color:rgba(110,137,168,.38);
+}
+:root[data-period="day"] .seg button[aria-pressed="true"]{
+  background:linear-gradient(135deg,#e92791,#c947a3);
+  color:#fffaff;
+  box-shadow:0 3px 13px rgba(201,49,145,.24);
+}
+:root[data-period="day"] .brand{color:#a92c79;text-shadow:none}
+:root[data-period="day"] .brand::before{background:#ed2695;box-shadow:0 0 0 4px rgba(237,38,149,.12),0 0 18px -3px rgba(237,38,149,.5)}
+:root[data-period="day"] .fab{
+  background:linear-gradient(145deg,#16c8df,#08a9c7);
+  border-color:rgba(219,250,255,.9);
+  box-shadow:0 9px 25px rgba(30,91,126,.20),0 0 28px -8px rgba(0,204,231,.55),inset 0 1px 0 rgba(255,255,255,.48);
+}
+:root[data-period="day"] .nn>button:nth-child(2) .big{color:#f2f8ff}
+:root[data-period="day"] .nn>button:nth-child(2) .det{color:#c5d5e8}
+:root[data-period="day"][data-weather="sunny"]{
+  --day-glow:rgba(232,174,113,.38);--day-haze:rgba(198,145,177,.22);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(237,191,133,.40),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(194,146,186,.28),transparent 72%),linear-gradient(145deg,#e4dfdf 0%,#e9e4ec 52%,#d9dce9 100%);
+}
+:root[data-period="day"][data-weather="cloudy"]{
+  --day-glow:rgba(120,165,200,.30);--day-haze:rgba(150,153,190,.23);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(142,180,207,.33),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(157,151,190,.24),transparent 72%),linear-gradient(145deg,#d4e0eb 0%,#e0e4ee 52%,#d7d9e8 100%);
+}
+:root[data-period="day"][data-weather="mist"]{
+  --day-glow:rgba(178,194,202,.34);--day-haze:rgba(177,171,199,.22);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(194,207,211,.42),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(184,174,202,.26),transparent 72%),linear-gradient(145deg,#dce4e8 0%,#e5e6ed 52%,#dddcea 100%);
+}
+:root[data-period="day"][data-weather="rain"]{
+  --day-glow:rgba(75,146,184,.34);--day-haze:rgba(116,120,178,.25);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(105,159,190,.38),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(135,132,183,.25),transparent 72%),linear-gradient(145deg,#cbd9e6 0%,#d9dce9 52%,#cfd3e5 100%);
+}
+:root[data-period="day"][data-weather="snow"]{
+  --day-glow:rgba(171,211,230,.38);--day-haze:rgba(177,176,211,.23);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(188,220,233,.44),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(194,183,218,.26),transparent 72%),linear-gradient(145deg,#dce8ef 0%,#e8e8f1 52%,#dcdced 100%);
+}
+:root[data-period="day"][data-weather="storm"]{
+  --day-glow:rgba(133,121,182,.34);--day-haze:rgba(111,113,167,.25);
+  --app-backdrop:radial-gradient(ellipse 78% 58% at 8% 0%,rgba(151,144,190,.35),transparent 72%),radial-gradient(ellipse 72% 62% at 100% 82%,rgba(120,124,178,.25),transparent 72%),linear-gradient(145deg,#d0d6e4 0%,#dcddea 52%,#d0d2e5 100%);
+}
+:root[data-period="day"][data-weather="neutral"]{--day-glow:rgba(108,160,207,.34);--day-haze:rgba(172,139,197,.22)}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1576,7 +1668,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.4';
+const VERSION='2.1.5';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
