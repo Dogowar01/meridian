@@ -910,6 +910,11 @@ body{background-image:var(--app-backdrop)!important}
   html,body{transition:none}
 }
 
+
+/* 2.1.3 — keep the second (NEXT) glance panel readable on the daylight surface. */
+:root[data-period="day"] .nn>button:nth-child(2) .big{color:#f2f8ff}
+:root[data-period="day"] .nn>button:nth-child(2) .det{color:#c5d5e8}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1571,7 +1576,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.2';
+const VERSION='2.1.3';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
