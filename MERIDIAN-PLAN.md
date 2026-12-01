@@ -22,7 +22,8 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Create a safe development branch.
 - [x] Improve service-worker cache versioning and update checks.
 - [x] Refresh an already-installed app when a new service worker takes control.
-- [ ] Review mobile layouts and existing planner interactions.
+- [x] Complete a mobile comfort pass: 44px touch targets, 16px form controls, safe-area padding, reduced-motion support, and narrow-screen overflow safeguards.
+- [ ] Review mobile layouts and existing planner interactions in real browsers/devices.
 - [ ] Refine typography, depth, card surfaces, and restrained accent glows without sacrificing readability.
 - [ ] Confirm backup/restore behaviour before adding new data types.
 
@@ -45,7 +46,8 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Add an initial restrained visual refinement pass.
 - [x] Deliver a larger 2.0 visual redesign with a cohesive Signal9-inspired editorial design system and day/night palettes.
 - [x] Deliver 2.1 Tokyo After Dark palette: midnight-indigo surfaces, electric cyan, neon magenta, cherry-blossom pink and restrained Tokyo red; preserve existing Meridian layout and workflows.
-- [ ] Test desktop and phone layouts.
+- [x] Apply 2.1.1 mobile comfort/accessibility CSS pass without changing the underlying data model or planner logic.
+- [ ] Test desktop and phone layouts in real browsers/devices (static CSS/markup checks are not a substitute).
 - [ ] Verify day/night transitions and weather palette changes in live conditions.
 - [ ] Check keyboard, touch, accessibility, and offline behaviour.
 - [ ] Keep backup/restore dependable and document any device-sync limitations.
