@@ -34,6 +34,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Add a one-tap action to turn a project's next step into a flexible planner block.
 
 ### Stage 4 — polish
+- [x] Fix flexible block dragging so a moved block is anchored at its dropped time and stays there.
 - [x] Refine Today dashboard spacing, card hierarchy, and project scheduling controls.
 - [x] Adapt the weather card's colour atmosphere to current local conditions.
 - [ ] Test desktop and phone layouts.
