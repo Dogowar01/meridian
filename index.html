@@ -11,7 +11,21 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;background:#0a1120}[hidden]{display:none!important}/* Weather-responsive atmosphere and calm dashboard polish */
+<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;background:#0a1120}[hidden]{display:none!important}/* Full-app atmosphere: the weather colours tint the whole daytime canvas; after sunset it becomes a quiet night scene. */
+:root{--app-backdrop:linear-gradient(145deg,#101b2c 0%,#0a1120 58%,#101426 100%)}
+:root[data-period="day"]{--app-backdrop:radial-gradient(ellipse 95% 58% at 12% 0%,var(--day-glow),transparent 72%),radial-gradient(ellipse 72% 60% at 100% 78%,var(--day-haze),transparent 75%),linear-gradient(145deg,var(--day-base),#0b1423 70%)}
+:root[data-period="night"]{--app-backdrop:radial-gradient(ellipse 78% 55% at 86% 0%,rgba(91,111,190,.22),transparent 72%),radial-gradient(ellipse 70% 65% at 0% 100%,rgba(39,67,116,.16),transparent 75%),linear-gradient(145deg,#080f20 0%,#070d19 55%,#0b1020 100%)}
+:root[data-period="day"][data-weather="sunny"]{--day-base:#242033;--day-glow:rgba(224,157,67,.38);--day-haze:rgba(203,131,64,.16)}
+:root[data-period="day"][data-weather="cloudy"]{--day-base:#182638;--day-glow:rgba(113,151,180,.32);--day-haze:rgba(115,143,166,.17)}
+:root[data-period="day"][data-weather="mist"]{--day-base:#202a35;--day-glow:rgba(174,190,199,.30);--day-haze:rgba(153,171,183,.17)}
+:root[data-period="day"][data-weather="rain"]{--day-base:#101f31;--day-glow:rgba(57,130,177,.36);--day-haze:rgba(54,110,153,.22)}
+:root[data-period="day"][data-weather="snow"]{--day-base:#1b2b3a;--day-glow:rgba(154,198,221,.34);--day-haze:rgba(128,173,202,.20)}
+:root[data-period="day"][data-weather="storm"]{--day-base:#1b1830;--day-glow:rgba(132,105,185,.38);--day-haze:rgba(100,83,155,.23)}
+:root[data-period="day"][data-weather="neutral"]{--day-base:#182437;--day-glow:rgba(119,154,183,.25);--day-haze:rgba(92,123,154,.13)}
+html,body{background:var(--app-backdrop);background-attachment:fixed}
+body{background:var(--app-backdrop);background-attachment:fixed}
+.top{background:transparent}
+/* Weather-responsive atmosphere and calm dashboard polish */
 :root{--weather-wash:rgba(224,177,91,.075);--weather-edge:rgba(224,177,91,.22)}
 :root[data-weather="sunny"]{--weather-wash:rgba(244,190,92,.12);--weather-edge:rgba(244,190,92,.34)}
 :root[data-weather="cloudy"]{--weather-wash:rgba(143,169,190,.10);--weather-edge:rgba(143,169,190,.28)}
@@ -676,7 +690,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.9.1';
+const VERSION='1.9.2';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -748,7 +762,11 @@ function applyWeatherTheme(){
   const code=Number(WEATHER.data?.current?.weather_code ?? WEATHER.data?.daily?.weather_code?.[0]);
   let theme='neutral';
   if(code===0||code===1)theme='sunny';else if(code===2||code===3)theme='cloudy';else if(code===45||code===48)theme='mist';else if((code>=51&&code<=67)||(code>=80&&code<=82))theme='rain';else if(code>=71&&code<=86)theme='snow';else if(code>=95)theme='storm';
+  const isDay=WEATHER.data?.current?.is_day;
+  const hour=Number(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  const period=isDay===0?'night':isDay===1?'day':(hour>=6&&hour<19?'day':'night');
   document.documentElement.dataset.weather=theme;
+  document.documentElement.dataset.period=period;
 }
 function weatherHTML(){
   const d=WEATHER.data;
@@ -779,7 +797,7 @@ async function refreshWeather(force=false){
   if(!force&&WEATHER.data&&age<30*60*1000)return;
   if(!WEATHER.data)WEATHER.status='loading';
   const url='https://api.open-meteo.com/v1/forecast?latitude='+WEATHER_LOCATION.latitude+'&longitude='+WEATHER_LOCATION.longitude+
-    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'+
+    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'+
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+
     '&timezone=Australia%2FHobart&forecast_days=1';
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
