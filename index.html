@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a1120">
+<meta name="theme-color" content="#080b13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -541,6 +541,195 @@ main,.stage{background:transparent!important}
   }
 }
 @media(prefers-reduced-motion:reduce){.fab{animation:none}}
+
+
+/* =========================================================
+   MERIDIAN 2.1 — TOKYO AFTER DARK
+   Same Meridian structure and workflow; new cinematic colour identity.
+   ========================================================= */
+:root,
+:root[data-period="day"],
+:root[data-period="night"]{
+  color-scheme:dark;
+  --bg:#080b13;
+  --surface:#111827;
+  --raise:#182235;
+  --line:#26354a;
+  --line2:#354b64;
+  --fg:#edf5ff;
+  --muted:#a8b8cb;
+  --faint:#71849b;
+  --gold:#00d9f5;
+  --copper:#ff168f;
+  --verd:#28c9df;
+  --rose:#ff4f9a;
+  --slate:#70a9d8;
+  --moss:#9bc5a5;
+  --plum:#b18be0;
+  --danger:#ff514b;
+  --on-accent:#071019;
+  --weather-wash:rgba(0,217,245,.075);
+  --weather-edge:rgba(0,217,245,.32);
+  --app-backdrop:
+    radial-gradient(ellipse 78% 54% at 0% 0%,rgba(255,22,143,.15),transparent 70%),
+    radial-gradient(ellipse 72% 58% at 100% 18%,rgba(0,217,245,.13),transparent 72%),
+    radial-gradient(ellipse 75% 65% at 50% 100%,rgba(255,59,50,.075),transparent 75%),
+    linear-gradient(145deg,#0b1020 0%,#080b13 54%,#0b1422 100%);
+}
+html,body{
+  background:var(--app-backdrop)!important;
+  background-color:#080b13!important;
+  background-attachment:fixed!important;
+  color:var(--fg);
+}
+body{
+  background-image:
+    radial-gradient(ellipse 78% 50% at 0% 0%,rgba(255,22,143,.10),transparent 72%),
+    radial-gradient(ellipse 75% 60% at 100% 25%,rgba(0,217,245,.085),transparent 74%),
+    var(--app-backdrop)!important;
+}
+.top{
+  background:linear-gradient(180deg,rgba(8,13,25,.94),rgba(8,13,25,.66))!important;
+  border-color:rgba(0,217,245,.16);
+  box-shadow:0 12px 34px rgba(0,0,0,.22);
+}
+.top::after{
+  background:linear-gradient(90deg,#ff168f 0%,#00d9f5 48%,transparent 94%);
+  opacity:.85;
+}
+.brand{color:#ff79bd;text-shadow:0 0 18px rgba(255,22,143,.24)}
+.brand::before{
+  background:#ff168f;
+  box-shadow:0 0 0 4px rgba(255,22,143,.13),0 0 20px rgba(255,22,143,.45);
+}
+.title{color:#f4f8ff;text-shadow:0 0 30px rgba(0,217,245,.13)}
+.sub{color:#a8bbd1}
+.btn{
+  color:#eaf6ff;
+  background:linear-gradient(145deg,rgba(25,39,61,.96),rgba(13,22,38,.96));
+  border-color:rgba(91,139,177,.36);
+  box-shadow:0 5px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.btn:hover{
+  background:linear-gradient(145deg,rgba(29,52,75,.98),rgba(14,28,46,.98));
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(0,217,245,.09),0 0 22px -9px var(--gold);
+}
+.seg{
+  background:rgba(5,10,20,.78);
+  border-color:rgba(83,119,153,.36);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.38);
+}
+.seg button[aria-pressed="true"]{
+  color:#071019;
+  background:linear-gradient(115deg,#00d9f5,#68efff);
+  box-shadow:0 0 18px rgba(0,217,245,.26);
+}
+.banner{
+  background:rgba(17,27,44,.82);
+  border-color:rgba(255,22,143,.28);
+  box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 22px -17px #ff168f;
+}
+.banner button{color:#ff72b8}
+.glance .gsec{
+  background:linear-gradient(145deg,rgba(20,32,52,.96),rgba(11,19,33,.97));
+  border-color:rgba(91,137,173,.28);
+  box-shadow:0 14px 34px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.glance .gsec::before{
+  background:linear-gradient(90deg,#ff168f,#00d9f5,transparent);
+  width:112px;height:2px;
+}
+.gsec h3{color:#b7c9dc}
+.gsec h3 b{color:#00d9f5}
+.nn{
+  background:rgba(5,12,23,.82);
+  border-color:rgba(82,128,165,.32);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+.nn>button{background:rgba(15,25,42,.96)}
+.nn>button:not([disabled]){
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c,#00d9f5) 13%,#142238),#0d1728 78%);
+}
+.nn>button:not([disabled]):hover{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c,#00d9f5) 22%,#172a43),#101d31);
+}
+.nn .big{color:#f2f8ff}
+.ag-row{border-top-color:rgba(105,139,171,.2)}
+.ag-row:hover{background:rgba(0,217,245,.055)}
+.ag-row.cur{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c,#00d9f5) 15%,transparent),rgba(9,19,33,.2));
+  box-shadow:inset 3px 0 0 var(--c,#00d9f5),0 0 22px -13px var(--c,#00d9f5);
+}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{
+  background:linear-gradient(145deg,rgba(22,35,56,.97),rgba(12,21,36,.98));
+  border-color:rgba(91,137,173,.28);
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+  background:linear-gradient(90deg,#00d9f5,rgba(0,217,245,0));
+}
+.weather-card{
+  background:linear-gradient(120deg,rgba(0,217,245,.12),rgba(17,27,44,.94) 70%);
+  border-color:rgba(0,217,245,.36);
+  box-shadow:0 12px 32px rgba(0,0,0,.25),0 0 28px -17px #00d9f5,inset 0 1px 0 rgba(255,255,255,.06);
+}
+.queue{
+  background:linear-gradient(145deg,rgba(20,32,52,.98),rgba(10,18,31,.99));
+  border-color:rgba(91,137,173,.32);
+}
+.blk.fixed{
+  box-shadow:0 5px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08),0 0 20px -13px var(--c);
+}
+.blk.live{
+  box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--gold) 65%,var(--c)),0 0 30px -5px var(--gold),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.sheet{
+  background:linear-gradient(155deg,#1a2940,#0d1728 78%);
+  border-color:rgba(0,217,245,.25);
+  box-shadow:0 -18px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.scrim{background:rgba(1,5,13,.78)}
+.inp,.kind button,.chips button{
+  color:#edf5ff;
+  background:rgba(6,13,25,.72);
+  border-color:rgba(100,139,173,.36);
+}
+.inp:focus{
+  border-color:#00d9f5;
+  box-shadow:0 0 0 3px rgba(0,217,245,.12),0 0 20px -10px #00d9f5;
+}
+.kind button[aria-pressed="true"],.chips button[aria-pressed="true"]{
+  border-color:#00d9f5;
+  background:rgba(0,217,245,.12);
+  box-shadow:0 0 16px -9px #00d9f5;
+}
+.primary,.fab{
+  color:#071019;
+  background:linear-gradient(120deg,#00d9f5,#ff4b9f);
+  border-color:rgba(195,250,255,.62);
+  box-shadow:0 9px 25px rgba(0,0,0,.3),0 0 25px -7px rgba(0,217,245,.62),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab{background:linear-gradient(135deg,#00d9f5 0%,#ff168f 100%)}
+.primary:hover,.fab:hover{filter:brightness(1.12)}
+.project-schedule{
+  border-color:rgba(0,217,245,.42);
+  background:rgba(0,217,245,.08);
+  color:#dffaff;
+}
+.project-schedule:hover{border-color:#00d9f5;box-shadow:0 0 18px -7px #00d9f5}
+.foot-mark{color:#829bb4}
+:focus-visible{outline-color:#00d9f5}
+@media(prefers-reduced-motion:no-preference){
+  .fab{animation:tokyoPulse 4.8s ease-in-out infinite}
+  @keyframes tokyoPulse{
+    0%,100%{box-shadow:0 9px 25px rgba(0,0,0,.3),0 0 20px -9px rgba(0,217,245,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+    50%{box-shadow:0 9px 25px rgba(0,0,0,.3),0 0 32px -5px rgba(255,22,143,.72),inset 0 1px 0 rgba(255,255,255,.4)}
+  }
+}
+@media(max-width:620px){
+  .top{background:linear-gradient(180deg,rgba(8,13,25,.97),rgba(8,13,25,.76))!important}
+}
 
 </style>
 <title>Meridian</title>
@@ -1203,7 +1392,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.0.0';
+const VERSION='2.1.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
