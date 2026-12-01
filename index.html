@@ -804,6 +804,112 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* =========================================================
+   MERIDIAN 2.1.2 — RESTORE LIVE DAY / NIGHT / WEATHER THEMING
+   Tokyo cyan and magenta remain the identity accents. The
+   environment now controls the actual canvas and surfaces.
+   ========================================================= */
+:root{
+  --gold:#00d9f5;--copper:#ff168f;--verd:#28c9df;
+  --rose:#ff4f9a;--slate:#70a9d8;--moss:#9bc5a5;--plum:#b18be0;
+}
+:root[data-period="day"]{
+  color-scheme:light;
+  --bg:#e9eef5;
+  --surface:#f8fbff;
+  --raise:#e5edf6;
+  --line:#c9d7e5;
+  --line2:#9fb5cb;
+  --fg:#14253a;
+  --muted:#536b83;
+  --faint:#71869b;
+  --on-accent:#071019;
+  --app-backdrop:
+    radial-gradient(ellipse 82% 62% at 0% 0%,var(--day-glow,rgba(0,217,245,.25)),transparent 72%),
+    radial-gradient(ellipse 72% 58% at 100% 15%,var(--day-haze,rgba(255,22,143,.13)),transparent 72%),
+    linear-gradient(140deg,#f0f5fb 0%,#dfe8f2 56%,#edf1f8 100%);
+}
+:root[data-period="night"]{
+  color-scheme:dark;
+  --bg:#080b13;--surface:#111827;--raise:#182235;
+  --line:#26354a;--line2:#354b64;
+  --fg:#edf5ff;--muted:#a8b8cb;--faint:#71849b;
+  --on-accent:#071019;
+  --app-backdrop:
+    radial-gradient(ellipse 78% 54% at 0% 0%,rgba(255,22,143,.17),transparent 70%),
+    radial-gradient(ellipse 72% 58% at 100% 18%,rgba(0,217,245,.15),transparent 72%),
+    linear-gradient(145deg,#0b1020 0%,#080b13 54%,#0b1422 100%);
+}
+/* Daylight colour temperature shifts with local conditions. */
+:root[data-period="day"][data-weather="sunny"]{--day-glow:rgba(255,177,66,.34);--day-haze:rgba(255,22,143,.12)}
+:root[data-period="day"][data-weather="cloudy"]{--day-glow:rgba(111,157,194,.28);--day-haze:rgba(0,217,245,.12)}
+:root[data-period="day"][data-weather="mist"]{--day-glow:rgba(174,194,207,.30);--day-haze:rgba(150,164,184,.16)}
+:root[data-period="day"][data-weather="rain"]{--day-glow:rgba(0,143,205,.28);--day-haze:rgba(76,102,174,.16)}
+:root[data-period="day"][data-weather="snow"]{--day-glow:rgba(145,204,235,.34);--day-haze:rgba(204,226,245,.22)}
+:root[data-period="day"][data-weather="storm"]{--day-glow:rgba(128,103,190,.30);--day-haze:rgba(255,22,143,.13)}
+:root[data-period="day"][data-weather="neutral"]{--day-glow:rgba(0,190,220,.19);--day-haze:rgba(255,22,143,.09)}
+html,body{
+  background:var(--app-backdrop)!important;
+  background-color:var(--bg)!important;
+  background-attachment:fixed!important;
+  color:var(--fg);
+  transition:background-color .7s ease,color .45s ease;
+}
+body{background-image:var(--app-backdrop)!important}
+.top{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--surface) 58%,transparent))!important;
+}
+.glance .gsec,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue{
+  background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--bg)))!important;
+  border-color:color-mix(in srgb,var(--line2) 56%,transparent);
+  color:var(--fg);
+}
+:root[data-period="day"] .glance .gsec{
+  box-shadow:0 12px 30px rgba(34,65,93,.09),inset 0 1px 0 rgba(255,255,255,.9);
+}
+:root[data-period="night"] .glance .gsec{
+  box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04);
+}
+:root[data-period="day"] .weather-card{
+  background:linear-gradient(118deg,var(--day-glow),var(--surface) 76%)!important;
+  border-color:color-mix(in srgb,var(--gold) 38%,var(--line2));
+}
+:root[data-period="night"] .weather-card{
+  background:linear-gradient(118deg,rgba(0,217,245,.12),var(--surface) 76%)!important;
+  border-color:rgba(0,217,245,.34);
+}
+:root[data-period="day"] .top .title{color:#14253a}
+:root[data-period="night"] .top .title{color:#f4f8ff}
+:root[data-period="day"] .inp,
+:root[data-period="day"] .kind button,
+:root[data-period="day"] .chips button{
+  background:color-mix(in srgb,var(--surface) 92%,white);
+  color:var(--fg);border-color:var(--line2);
+}
+:root[data-period="day"] .sheet{
+  background:linear-gradient(155deg,#f8fbff,#e7eef7 78%);
+  color:#14253a;
+}
+:root[data-period="day"] .scrim{background:rgba(15,32,51,.42)}
+:root[data-period="day"] .btn{
+  background:linear-gradient(145deg,#f8fbff,#e5edf6);
+  color:#14253a;border-color:#b7cadc;
+}
+:root[data-period="day"] .nn{
+  background:var(--line);border-color:var(--line);
+}
+:root[data-period="day"] .nn>button{background:var(--surface);color:var(--fg)}
+:root[data-period="day"] .nn .big{color:#14253a}
+:root[data-period="day"] .ag-row{border-top-color:rgba(67,99,128,.18)}
+:root[data-period="day"] .banner{
+  background:rgba(248,251,255,.86);border-color:rgba(0,170,205,.28);
+}
+:root[data-period="day"] .foot-mark{color:#536b83}
+@media(prefers-reduced-motion:reduce){
+  html,body{transition:none}
+}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1465,7 +1571,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.1';
+const VERSION='2.1.2';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
