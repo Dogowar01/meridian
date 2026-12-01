@@ -1,4 +1,4 @@
-const CACHE='meridian-v2.1.3';
+const CACHE='meridian-v2.1.4';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-180.png'];
 
 self.addEventListener('install',event=>{
