@@ -68,3 +68,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] Add a weekly overview pulse with total planned/available time, busiest day, per-day activity bars and overflow warnings in both week layouts.
 - [x] Add project status counts/completion progress and a visible overdue household-task count.
 - [ ] Reliable iPhone push reminders remain a separate backend task; do not simulate background delivery in the static GitHub Pages app.
+
+- [x] 2.2.0 Industrial Editorial visual overhaul: concrete-grey canvas, graphite header, industrial ochre, oxide red and mineral blue accents, sharper modular panels, restrained surface grain, coordinated day/night palettes, and revised planner/card/form/navigation styling. No data model or planner logic changes.
