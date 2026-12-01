@@ -44,6 +44,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Apply visible weather-responsive colour atmospheres to the full daytime app background, with a distinct automatic night background; place the final background override after the main stylesheet so its background cannot be reset.
 - [x] Add an initial restrained visual refinement pass.
 - [x] Deliver a larger 2.0 visual redesign with a cohesive Signal9-inspired editorial design system and day/night palettes.
+- [x] Deliver 2.1 Tokyo After Dark palette: midnight-indigo surfaces, electric cyan, neon magenta, cherry-blossom pink and restrained Tokyo red; preserve existing Meridian layout and workflows.
 - [ ] Test desktop and phone layouts.
 - [ ] Verify day/night transitions and weather palette changes in live conditions.
 - [ ] Check keyboard, touch, accessibility, and offline behaviour.
