@@ -1,0 +1,42 @@
+# Meridian — development plan
+
+## Product principle
+Everything important in one place. Nothing unnecessary.
+
+Meridian should stay a calm, practical personal hub. Build on the existing planner rather than replacing it. Keep controls readable and comfortable on a phone, avoid unnecessary setup, and preserve existing schedules and data.
+
+## Existing foundation
+- Fixed and flexible time blocks, repeat rules, drag/drop, resizing, and completion.
+- Glance, Day, Week, and Month views.
+- Categories: Writing, Studio, Apps, Life, Home, Hobbies, and Admin.
+- Browser-local storage with backup and restore.
+- Installable PWA served through GitHub Pages.
+
+## Development stages
+
+### Stage 1 — reliability and foundation
+- [x] Create a safe development branch.
+- [x] Improve service-worker cache versioning and update checks.
+- [x] Refresh an already-installed app when a new service worker takes control.
+- [ ] Review mobile layouts and existing planner interactions.
+- [ ] Confirm backup/restore behaviour before adding new data types.
+
+### Stage 2 — daily life
+- [x] Add a local weather summary to the Today dashboard (Grindelwald, Tasmania).
+- [x] Evolve the Glance screen with a clearer Today dashboard structure, local weather, and daily priorities.
+- [x] Add three date-specific daily priorities, with completion tracking and automatic inclusion in existing backup data.
+- [x] Add a simple daily meal planner for breakfast, lunch, and dinner, saved by date and included in backups.
+- [x] Add household tasks with one-off, daily, weekly, and monthly recurrence, completion tracking, and backup support.
+- [x] Add a persistent shopping list with check-off and remove controls, included in backups.
+
+### Stage 3 — personal interests
+- [x] Add a simple home for writing, photography, studio work, hobbies, and longer-running projects.
+- [ ] Make it easy to turn a project action into a planner block.
+
+### Stage 4 — polish
+- [ ] Test desktop and phone layouts.
+- [ ] Check keyboard, touch, accessibility, and offline behaviour.
+- [ ] Keep backup/restore dependable and document any device-sync limitations.
+
+## Important data distinction
+GitHub Pages updates the app's code. It does not synchronise personal tasks between devices. Meridian currently stores data separately in each browser using localStorage. Any future cross-device sync must be designed explicitly and must not risk overwriting existing local data.
