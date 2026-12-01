@@ -26,7 +26,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Evolve the Glance screen with a clearer Today dashboard structure, local weather, and daily priorities.
 - [x] Add three date-specific daily priorities, with completion tracking and automatic inclusion in existing backup data.
 - [x] Add a simple daily meal planner for breakfast, lunch, and dinner, saved by date and included in backups.
-- [ ] Add household tasks and recurring maintenance.
+- [x] Add household tasks with one-off, daily, weekly, and monthly recurrence, completion tracking, and backup support.
 
 ### Stage 3 — personal interests
 - [ ] Add a simple home for writing, photography, studio work, hobbies, and longer-running projects.
