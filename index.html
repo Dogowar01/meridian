@@ -1214,7 +1214,20 @@ main.addEventListener('submit',e=>{
 });
 main.addEventListener('input',e=>{
   const next=e.target.closest('[data-project-next]');
-  if(next){const p=S.projects.find(x=>x.id===next.dataset.projectNext);if(p){p.next=next.value.slice(0,120);save()}}
+  if(next){const p=S.projects.find(x=>x.id===next.dataset.projectNext);if(p){p.next=next.value.slice(0,120);save()}return}
+  const priority=e.target.closest('[data-priority-input]');
+  if(priority){
+    const date=priority.dataset.date,index=+priority.dataset.priority;
+    if(!S.priorities[date])S.priorities[date]=[];
+    while(S.priorities[date].length<3)S.priorities[date].push({text:'',done:false});
+    S.priorities[date][index].text=priority.value.slice(0,90);save();return;
+  }
+  const meal=e.target.closest('[data-meal-input]');
+  if(meal){
+    const date=meal.dataset.date,key=meal.dataset.mealInput;
+    if(!S.meals[date])S.meals[date]={};
+    S.meals[date][key]=meal.value.slice(0,100);save();
+  }
 });
 main.addEventListener('click',e=>{
   const shoppingDone=e.target.closest('[data-shopping-done]');
