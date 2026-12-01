@@ -74,3 +74,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] 2.2.1 tactile material pass: apply the industrial editorial system at the true end of the cascade; add warm concrete grain, layered surface lighting, stronger directional panel shadows, material-like edges, deep graphite Now/Next contrast, and a warm weather panel. Preserve data and planner logic.
 
 - [x] 2.2.2 masthead contrast correction: dark graphite header with high-contrast ivory date and readable metadata; replace hard offset card/button shadows with layered, softly fading ambient shadows for both day and night.
+
+- [x] 2.3.0 Material Library: add four reusable SVG surface assets (weathered concrete, archival paper, brushed graphite, oxidised paint); apply restrained real texture overlays to the app canvas, editorial cards, weather panel, Now/Next graphite panel, accent bars and planner blocks; precache assets for offline use. SVG textures remain lightweight and scale cleanly. Existing data model and planner logic unchanged.
