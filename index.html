@@ -2258,6 +2258,132 @@ body::before{display:none!important}
 }
 
 </style>
+<style id="meridian-wada-329">
+
+/* 3.1.0 — Wada palette 329: Cream Yellow / Grayish Lavender B / Cotinga Purple / Slate Color */
+:root{
+ --bg:#C0A9B3;--surface:#F7F3ED;--raise:#E9DFE3;
+ --line:#B6A2AD;--line2:#8E7B88;
+ --fg:#34454C;--muted:#59666C;--faint:#786D75;
+ --gold:#FDBF68;--copper:#501345;--verd:#34454C;
+ --rose:#501345;--slate:#34454C;--danger:#8D244D;--on-accent:#FFF9F0;
+ --app-backdrop:#C0A9B3;
+}
+:root[data-period="day"]{
+ color-scheme:light;
+ --bg:#C0A9B3;--surface:#F7F3ED;--raise:#E9DFE3;
+ --line:#B6A2AD;--line2:#8E7B88;
+ --fg:#34454C;--muted:#59666C;--faint:#786D75;
+ --gold:#FDBF68;--copper:#501345;--verd:#34454C;
+ --rose:#501345;--slate:#34454C;--danger:#8D244D;--on-accent:#FFF9F0;
+ --app-backdrop:#C0A9B3;
+}
+:root[data-period="night"]{
+ color-scheme:dark;
+ --bg:#25343A;--surface:#34454C;--raise:#40535A;
+ --line:#596B70;--line2:#849095;
+ --fg:#FBF3E8;--muted:#D8CBD1;--faint:#BDAFB6;
+ --gold:#FDBF68;--copper:#C0A9B3;--verd:#501345;
+ --rose:#C0A9B3;--slate:#34454C;--danger:#FDBF68;--on-accent:#251D28;
+ --app-backdrop:#25343A;
+}
+html,body{background:var(--bg)!important;background-image:none!important;color:var(--fg)!important}
+body{font-family:var(--text);letter-spacing:-.012em}
+body::before{display:none!important}
+#main,.stage{background:transparent!important}
+.top{
+ background:var(--bg)!important;color:var(--fg)!important;border:0!important;
+ border-bottom:1px solid var(--line)!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.top::before{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:var(--copper)}
+.top::after{display:none!important}
+.top .brand{color:var(--copper)!important;font-family:var(--mono);letter-spacing:.22em;font-weight:700}
+.top .brand::before{background:var(--gold)!important;box-shadow:none!important;border-radius:50%!important}
+.top .ver{color:var(--muted)!important}
+.top .title{color:var(--copper)!important;text-shadow:none!important;font-family:var(--display);font-weight:400;letter-spacing:-.05em}
+.top .sub{color:var(--fg)!important;font-family:var(--mono);text-shadow:none!important}
+.ctrls .btn{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line2)!important;border-radius:5px!important;box-shadow:none!important}
+.ctrls .btn:hover{background:var(--gold)!important;color:#34454C!important;border-color:var(--gold)!important}
+.seg{background:var(--slate)!important;border:1px solid var(--slate)!important;border-radius:6px!important;padding:3px!important;gap:3px!important;box-shadow:none!important}
+.seg button{background:var(--surface)!important;color:var(--slate)!important;border-radius:3px!important;font-family:var(--mono)}
+.seg button[aria-pressed="true"]{background:var(--gold)!important;color:#34454C!important;box-shadow:inset 0 0 0 1px rgba(52,69,76,.12)!important}
+.stage{padding-top:18px!important;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+.glance,.gcol{gap:17px!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue,.banner{
+ background:var(--surface)!important;background-image:none!important;color:var(--fg)!important;
+ border:1px solid var(--line)!important;border-radius:7px!important;box-shadow:0 3px 12px rgba(52,34,49,.07)!important;
+}
+.glance .gsec{padding:17px!important}
+.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+ content:"";position:absolute;top:0;left:0;width:4px!important;height:100%!important;
+ background:var(--copper)!important;box-shadow:none!important;opacity:1!important;
+}
+.gsec h3,.brief-kicker,.week-pulse-head{color:var(--slate)!important;font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:700}
+.gsec h3 b{color:var(--copper)!important}
+.nn{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2px!important;background:var(--line)!important;border:1px solid var(--line)!important;border-radius:7px!important;overflow:hidden;box-shadow:none!important}
+.nn>button{min-width:0;padding:15px!important;background:var(--surface)!important;background-image:none!important;border:0!important;border-radius:0!important;text-align:left}
+.nn>button:first-child{background:var(--raise)!important}
+.nn>button:nth-child(2){background:var(--copper)!important;color:#fff9f0!important}
+.nn>button:nth-child(2) .lab{color:var(--gold)!important}
+.nn>button:nth-child(2) .big{color:#fff9f0!important}
+.nn>button:nth-child(2) .det{color:#f0dfe9!important}
+.nn .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em}
+.nn .big{font-family:var(--display);font-size:clamp(21px,4.6vw,28px);line-height:1.08;font-weight:400;overflow-wrap:anywhere}
+.nn .det{font-family:var(--mono);font-size:11px}
+.weather-card{background:var(--slate)!important;background-image:none!important;color:#fff9f0!important;border:0!important;border-radius:7px!important;box-shadow:0 4px 14px rgba(52,34,49,.10)!important}
+.weather-card *{color:inherit}
+.weather-card .weather-place,.weather-card .weather-desc,.weather-card .weather-meta{color:#f4eaf0!important}
+.weather-card .weather-rain,.weather-card a,.weather-card button{color:var(--gold)!important}
+.weather-card::after{border-color:rgba(253,191,104,.25)!important;box-shadow:none!important}
+.brief-card,.week-pulse{padding:17px!important;background:var(--surface)!important}
+.brief-top,.week-pulse-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.brief-date{color:var(--muted)!important}
+.brief-focus{border-color:var(--line)!important;padding:14px 0!important}
+.brief-focus-title{color:var(--copper)!important;font-family:var(--display);font-size:25px;letter-spacing:-.025em}
+.brief-focus-detail,.brief-metrics span,.week-pulse-metrics span{color:var(--muted)!important}
+.brief-metrics b,.week-pulse-metrics b{color:var(--fg)!important}
+.brief-warning,.week-pulse-warning{background:#F4D9C8!important;color:#501345!important;border-radius:4px!important}
+.ag-row{border-color:var(--line)!important;border-radius:0!important}
+.ag-row.cur{background:rgba(253,191,104,.20)!important;box-shadow:inset 3px 0 var(--gold)!important}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:17px!important}
+.priority-head h3,.meal-card h3,.home-head h3,.project-card h3,.shopping-card h3{color:var(--copper)!important}
+.priority-input,.meal-input,.project-next,.inp{background:transparent!important;color:var(--fg)!important;border-color:var(--line)!important;border-radius:3px!important;box-shadow:none!important}
+.priority-input:focus,.meal-input:focus,.project-next:focus,.inp:focus{border-color:var(--copper)!important;box-shadow:0 0 0 2px rgba(80,19,69,.13)!important}
+.project-progress{background:var(--line)!important;border-radius:3px!important}
+.project-progress i{background:linear-gradient(90deg,var(--gold),var(--copper))!important;border-radius:3px!important}
+.week-pulse-bars i{background:var(--line)!important;border-radius:3px!important}
+.week-pulse-bars em{background:var(--gold)!important;border-radius:3px!important}
+.blk{border-radius:4px!important;box-shadow:none!important}
+.blk.fixed{border-left:4px solid rgba(52,69,76,.35)!important}
+.blk.flex{border-style:dashed!important}
+.sheet{background:var(--surface)!important;background-image:none!important;color:var(--fg)!important;border:1px solid var(--line)!important;border-radius:12px 12px 0 0!important;box-shadow:0 -12px 34px rgba(52,34,49,.18)!important}
+.lb{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)!important}
+.primary{background:var(--copper)!important;color:#fff9f0!important;border:0!important;border-radius:5px!important;box-shadow:none!important}
+.fab{width:58px!important;height:58px!important;border-radius:7px!important;background:var(--copper)!important;background-image:none!important;color:#fff9f0!important;border:0!important;box-shadow:0 5px 16px rgba(52,34,49,.22)!important}
+.toast{border-radius:5px!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
+:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue,:root[data-period="night"] .banner{
+ background:var(--surface)!important;background-image:none!important;color:var(--fg)!important;border-color:var(--line)!important;
+}
+:root[data-period="night"] .nn>button:first-child{background:#405057!important;color:#fff9f0!important}
+:root[data-period="night"] .nn>button:nth-child(2){background:var(--copper)!important}
+:root[data-period="night"] .brief-focus-title,:root[data-period="night"] .priority-head h3,:root[data-period="night"] .meal-card h3,
+:root[data-period="night"] .home-head h3,:root[data-period="night"] .project-card h3,:root[data-period="night"] .shopping-card h3{color:var(--gold)!important}
+:root[data-period="night"] .brief-date,:root[data-period="night"] .brief-focus-detail,:root[data-period="night"] .brief-metrics span,:root[data-period="night"] .week-pulse-metrics span{color:var(--muted)!important}
+:root[data-period="night"] .weather-card{background:var(--verd)!important;color:#fff9f0!important}
+:root[data-period="night"] .priority-input,:root[data-period="night"] .meal-input,:root[data-period="night"] .project-next,:root[data-period="night"] .inp{background:transparent!important;color:var(--fg)!important;border-color:var(--line)!important}
+@media(max-width:620px){
+ .top{padding-left:16px!important;padding-right:16px!important}
+ .stage{padding-left:12px!important;padding-right:12px!important}
+ .glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:14px!important}
+ .nn>button{padding:13px!important}
+ .nn .big{font-size:clamp(20px,5vw,25px)}
+ .fab{width:56px!important;height:56px!important}
+}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2310,7 +2436,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='3.0.0';
+const VERSION='3.1.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
