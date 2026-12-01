@@ -29,7 +29,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Add household tasks with one-off, daily, weekly, and monthly recurrence, completion tracking, and backup support.
 
 ### Stage 3 — personal interests
-- [ ] Add a simple home for writing, photography, studio work, hobbies, and longer-running projects.
+- [x] Add a simple home for writing, photography, studio work, hobbies, and longer-running projects.
 - [ ] Make it easy to turn a project action into a planner block.
 
 ### Stage 4 — polish
