@@ -505,6 +505,21 @@ body{font-size:17px;line-height:1.4}
   .btn{padding:9px 13px}
 }
 
+/* ---------- daily priorities ---------- */
+.priority-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.priority-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.priority-head h3{margin:0;font-family:var(--display);font-size:23px;font-weight:400;color:var(--fg);letter-spacing:0}
+.priority-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.priority-list{display:flex;flex-direction:column;gap:8px}
+.priority-item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center}
+.priority-check{width:25px;height:25px;border:1.5px solid var(--line2);border-radius:7px;background:var(--bg);color:var(--on-accent);font-size:15px;padding:0;cursor:pointer}
+.priority-check[aria-pressed="true"]{background:var(--moss);border-color:var(--moss)}
+.priority-input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;color:var(--fg);font:inherit;font-size:16px}
+.priority-input::placeholder{color:var(--faint)}
+.priority-item.done .priority-input{text-decoration:line-through;color:var(--muted);opacity:.7}
+.priority-foot{font-size:12px;color:var(--faint);margin-top:10px}
+@media(max-width:620px){.priority-card{padding:14px}.priority-input{font-size:17px;min-height:42px}.priority-head h3{font-size:22px}}
+
 /* ---------- today weather ---------- */
 .weather-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--verd) 12%,var(--surface)),var(--surface) 72%)}
 .weather-card::after{content:"";position:absolute;width:150px;height:150px;right:-54px;top:-78px;border:1px solid color-mix(in srgb,var(--verd) 18%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--verd) 4%,transparent),0 0 0 38px color-mix(in srgb,var(--verd) 3%,transparent);pointer-events:none}
@@ -573,7 +588,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.4.0';
+const VERSION='1.5.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -616,6 +631,7 @@ function load(){
   try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.blocks))S=p}}catch(e){}
   if(!S)S={blocks:seed(),settings:{start:420,end:1260,flowNow:true,h24:true}};
   S.settings=Object.assign({start:420,end:1260,flowNow:true,h24:true},S.settings||{});
+  S.priorities=S.priorities&&typeof S.priorities==='object'?S.priorities:{};
   try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month'].includes(u.view))UI.view=u.view}catch(e){}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -912,6 +928,17 @@ function monthHTML(date){
   }
   return h+'</div></div>';
 }
+function prioritiesHTML(date){
+  const rows=Array.isArray(S.priorities[date])?S.priorities[date]:[];
+  const completed=rows.filter(x=>x&&x.done&&String(x.text||'').trim()).length;
+  let h=`<section class="priority-card" aria-label="Today's priorities"><div class="priority-head"><h3>Today's priorities</h3><span>${completed}/3 done</span></div><div class="priority-list">`;
+  for(let i=0;i<3;i++){
+    const item=rows[i]||{text:'',done:false},txt=String(item.text||'');
+    h+=`<div class="priority-item${item.done?' done':''}"><button class="priority-check" type="button" data-priority-done="${i}" data-date="${date}" aria-label="${item.done?'Mark priority incomplete':'Mark priority complete'}" aria-pressed="${!!item.done}">${item.done?'✓':''}</button><input class="priority-input" type="text" maxlength="90" data-priority-input="${i}" data-date="${date}" value="${esc(txt)}" placeholder="${['Most important thing today','Another thing worth doing','One more thing'][i]}" aria-label="Priority ${i+1}"></div>`;
+  }
+  return h+'</div><div class="priority-foot">Keep it to three. These are your intentions, separate from the timetable.</div></section>';
+}
+
 function glanceHTML(date){
   const sch=schedule(date),its=sch.items.slice().sort((a,b)=>a.start-b.start),isT=date===todayS(),n=nowMin(),st=S.settings;
   const cur=isT?its.find(x=>!x.done&&n>=x.start&&n<x.end):null;
@@ -929,6 +956,7 @@ function glanceHTML(date){
   else h+=`<button disabled><span class="lab">${isT?'Next':'First up'}</span><span class="big idle">Nothing</span><span class="det">${isT?'the rest of the day is clear':'nothing planned'}</span></button>`;
   h+='</div></section>';
   if(isT)h+=weatherHTML();
+  if(isT)h+=prioritiesHTML(date);
   /* agenda */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
@@ -1022,8 +1050,26 @@ document.addEventListener('pointerup',()=>{
 document.addEventListener('pointercancel',()=>{if(!drag)return;clearTimeout(drag.timer);const a=drag.active;drag=null;if(a)render()});
 
 /* ---------- main clicks ---------- */
+main.addEventListener('change',e=>{
+  const input=e.target.closest('[data-priority-input]');
+  if(!input)return;
+  const date=input.dataset.date,index=+input.dataset.priority;
+  if(!S.priorities[date])S.priorities[date]=[];
+  while(S.priorities[date].length<3)S.priorities[date].push({text:'',done:false});
+  S.priorities[date][index].text=input.value.slice(0,90);
+  if(!S.priorities[date].some(x=>String(x.text||'').trim()))delete S.priorities[date];
+  save();
+});
 main.addEventListener('click',e=>{
   if(e.target.closest('[data-weather-refresh]')){refreshWeather(true);return;}
+  const priority=e.target.closest('[data-priority-done]');
+  if(priority){
+    const date=priority.dataset.date,index=+priority.dataset.priority;
+    if(!S.priorities[date])S.priorities[date]=[];
+    while(S.priorities[date].length<3)S.priorities[date].push({text:'',done:false});
+    S.priorities[date][index].done=!S.priorities[date][index].done;
+    save();render();return;
+  }
   const a=e.target.closest('[data-act]');
   if(a){
     const act=a.dataset.act,qi=a.closest('.qi'),id=qi&&qi.dataset.id,date=UI.date;
