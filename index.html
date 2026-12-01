@@ -731,6 +731,79 @@ body{
   .top{background:linear-gradient(180deg,rgba(8,13,25,.97),rgba(8,13,25,.76))!important}
 }
 
+
+/* =========================================================
+   MERIDIAN 2.1.1 — MOBILE COMFORT & ACCESSIBILITY PASS
+   Keep the Tokyo palette; improve touch, focus and narrow-screen behaviour.
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+body{-webkit-tap-highlight-color:rgba(0,217,245,.16);overscroll-behavior-x:none}
+#main,.stage,.glance,.gcol,.gsec,.queue,.sheet,.form{min-width:0;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+button,select,input,textarea{font:inherit}
+button,[role="button"],select,
+input[type="checkbox"],input[type="radio"]{touch-action:manipulation}
+button,.btn,.seg button,.qord button,.wh,.x,.home-delete,
+.project-schedule,.sw,.fab,.primary{
+  min-height:44px;
+}
+.btn.icon,.x{width:44px;min-width:44px;min-height:44px}
+.qord button{width:44px;height:44px}
+.inp,select.inp,textarea.inp,
+.priority-input,.meal-input,.project-next{
+  min-height:44px;
+  font-size:16px;
+  max-width:100%;
+}
+input,textarea,select{max-width:100%}
+textarea.inp{line-height:1.45}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #00d9f5;
+  outline-offset:3px;
+}
+:root{scrollbar-gutter:stable}
+#main{width:100%;overflow-x:clip}
+.stage{width:100%;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.top{
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+}
+.sheet{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px));
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media(max-width:620px){
+  .stage{padding-left:12px;padding-right:12px}
+  .glance,.gcol{min-width:0}
+  .glance .gsec,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue{
+    min-width:0;max-width:100%;
+  }
+  .ctrls{min-width:0;flex-wrap:wrap}
+  .seg{min-width:0}
+  .seg button{min-width:0;padding-inline:8px}
+  .home-add,.project-add{grid-template-columns:minmax(0,1fr) minmax(96px,112px)}
+  .home-add-bottom{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:380px){
+  .top{padding-left:14px;padding-right:14px}
+  .stage{padding-left:9px;padding-right:9px}
+  .title{font-size:29px}
+  .sub{font-size:12.5px}
+  .glance .gsec{padding:12px}
+  .priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:12px}
+  .home-add,.project-add{grid-template-columns:minmax(0,1fr) 96px;gap:6px}
+  .seg button{font-size:12px;padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1392,7 +1465,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.0';
+const VERSION='2.1.1';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
