@@ -23,8 +23,8 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 
 ### Stage 2 — daily life
 - [x] Add a local weather summary to the Today dashboard (Grindelwald, Tasmania).
-- [ ] Evolve the Glance screen into a clearer Today dashboard.
-- [ ] Add simple daily priorities without disrupting the existing time-block planner.
+- [x] Evolve the Glance screen with a clearer Today dashboard structure, local weather, and daily priorities.
+- [x] Add three date-specific daily priorities, with completion tracking and automatic inclusion in existing backup data.
 - [ ] Add meals for breakfast, lunch, and dinner.
 - [ ] Add household tasks and recurring maintenance.
 
