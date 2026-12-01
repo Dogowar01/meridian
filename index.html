@@ -520,6 +520,15 @@ body{font-size:17px;line-height:1.4}
 .priority-foot{font-size:12px;color:var(--faint);margin-top:10px}
 @media(max-width:620px){.priority-card{padding:14px}.priority-input{font-size:17px;min-height:42px}.priority-head h3{font-size:22px}}
 
+/* ---------- daily meals ---------- */
+.meal-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.meal-card h3{font-family:var(--display);font-weight:400;font-size:23px;margin:0 0 10px}
+.meal-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.meal-row label{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.meal-input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px;color:var(--fg);font:inherit;font-size:16px}
+.meal-input::placeholder{color:var(--faint)}
+@media(max-width:620px){.meal-card{padding:14px}.meal-row{grid-template-columns:82px minmax(0,1fr)}.meal-input{font-size:17px;min-height:42px}}
+
 /* ---------- today weather ---------- */
 .weather-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--verd) 12%,var(--surface)),var(--surface) 72%)}
 .weather-card::after{content:"";position:absolute;width:150px;height:150px;right:-54px;top:-78px;border:1px solid color-mix(in srgb,var(--verd) 18%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--verd) 4%,transparent),0 0 0 38px color-mix(in srgb,var(--verd) 3%,transparent);pointer-events:none}
@@ -632,6 +641,7 @@ function load(){
   if(!S)S={blocks:seed(),settings:{start:420,end:1260,flowNow:true,h24:true}};
   S.settings=Object.assign({start:420,end:1260,flowNow:true,h24:true},S.settings||{});
   S.priorities=S.priorities&&typeof S.priorities==='object'?S.priorities:{};
+  S.meals=S.meals&&typeof S.meals==='object'?S.meals:{};
   try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month'].includes(u.view))UI.view=u.view}catch(e){}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -928,6 +938,13 @@ function monthHTML(date){
   }
   return h+'</div></div>';
 }
+function mealsHTML(date){
+  const meals=S.meals[date]||{};
+  return `<section class="meal-card" aria-label="Today's meals"><h3>Meals</h3>`+
+    [['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']].map(([key,label])=>`<div class="meal-row"><label for="meal-${key}">${label}</label><input class="meal-input" id="meal-${key}" type="text" maxlength="100" data-meal-input="${key}" data-date="${date}" value="${esc(meals[key]||'')}" placeholder="What sounds good?"></div>`).join('')+
+    `</section>`;
+}
+
 function prioritiesHTML(date){
   const rows=Array.isArray(S.priorities[date])?S.priorities[date]:[];
   const completed=rows.filter(x=>x&&x.done&&String(x.text||'').trim()).length;
@@ -957,6 +974,7 @@ function glanceHTML(date){
   h+='</div></section>';
   if(isT)h+=weatherHTML();
   if(isT)h+=prioritiesHTML(date);
+  if(isT)h+=mealsHTML(date);
   /* agenda */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
@@ -1051,6 +1069,14 @@ document.addEventListener('pointercancel',()=>{if(!drag)return;clearTimeout(drag
 
 /* ---------- main clicks ---------- */
 main.addEventListener('change',e=>{
+  const meal=e.target.closest('[data-meal-input]');
+  if(meal){
+    const date=meal.dataset.date,key=meal.dataset.mealInput;
+    if(!S.meals[date])S.meals[date]={};
+    S.meals[date][key]=meal.value.slice(0,100);
+    if(!Object.values(S.meals[date]).some(x=>String(x||'').trim()))delete S.meals[date];
+    save();return;
+  }
   const input=e.target.closest('[data-priority-input]');
   if(!input)return;
   const date=input.dataset.date,index=+input.dataset.priority;
@@ -1225,7 +1251,7 @@ sr.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(_){fb()}return}
     if(d.act==='restore'){
       try{const p=JSON.parse($('#s-restore').value);if(!p||!Array.isArray(p.blocks))throw 0;
-        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{}});closeSheet()}
+        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{};S.meals=p.meals&&typeof p.meals==='object'?p.meals:{}});closeSheet()}
       catch(_){toast("That text isn't a Meridian backup")}
       return}
     return;
