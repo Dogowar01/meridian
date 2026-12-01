@@ -1225,7 +1225,7 @@ sr.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(_){fb()}return}
     if(d.act==='restore'){
       try{const p=JSON.parse($('#s-restore').value);if(!p||!Array.isArray(p.blocks))throw 0;
-        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings)});closeSheet()}
+        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{}});closeSheet()}
       catch(_){toast("That text isn't a Meridian backup")}
       return}
     return;
