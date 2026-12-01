@@ -1576,7 +1576,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.3';
+const VERSION='2.1.4';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -2008,12 +2008,7 @@ function glanceHTML(date){
   else h+=`<button disabled><span class="lab">${isT?'Next':'First up'}</span><span class="big idle">Nothing</span><span class="det">${isT?'the rest of the day is clear':'nothing planned'}</span></button>`;
   h+='</div></section>';
   if(isT)h+=weatherHTML();
-  if(isT)h+=prioritiesHTML(date);
-  if(isT)h+=mealsHTML(date);
-  if(isT)h+=homeTasksHTML(date);
-  if(isT)h+=projectsHTML();
-  if(isT)h+=shoppingHTML();
-  /* agenda */
+  /* Keep today's schedule and time-allocation summary together near the top of Glance. */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
   let prevEnd=null;
@@ -2024,14 +2019,19 @@ function glanceHTML(date){
     h+=`<button class="${cls}" data-act="openb" data-id="${x.b.id}" data-date="${date}" style="--c:${c(x)}"><span class="agtime">${fmtT(x.start)}</span><span class="mk${x.flex?' flex':''}"></span><span class="agt">${esc(x.b.title)}</span><span class="agdur">${fmtDur(x.end-x.start)}</span></button>`;
   });
   sch.overflow.forEach(b=>h+=`<button class="ag-row unfit" data-act="openb" data-id="${b.id}" data-date="${date}" style="--c:${catVar(b.cat)}"><span class="agtime">no room</span><span class="mk flex"></span><span class="agt">${esc(b.title)}</span><span class="agdur">${fmtDur(b.dur)}</span></button>`);
-  h+='</div></section></div><div class="gcol">';
-  /* day balance */
+  h+='</div></section>';
   const byCat=(list)=>{const m={};list.forEach(x=>m[x.b.cat]=(m[x.b.cat]||0)+x.end-x.start);return CATS.filter(k=>m[k.id]).map(k=>({...k,min:m[k.id]}))};
   const dayCats=byCat(its);
   if(dayCats.length){
     h+=`<section class="gsec"><h3><span>Where the day goes</span></h3><div class="stack">${dayCats.map(k=>`<i style="--c:var(${k.v});flex:${k.min}"></i>`).join('')}</div>`+
       `<div class="legend">${dayCats.map(k=>`<span style="--c:var(${k.v})">${k.name} <b>${fmtDur(k.min)}</b></span>`).join('')}</div></section>`;
   }
+  if(isT)h+=prioritiesHTML(date);
+  if(isT)h+=mealsHTML(date);
+  if(isT)h+=homeTasksHTML(date);
+  if(isT)h+=projectsHTML();
+  if(isT)h+=shoppingHTML();
+  h+='</div><div class="gcol">';
   /* week strip */
   const ws=weekStart(date),days=[...Array(7)].map((_,i)=>addDays(ws,i)),schs=days.map(schedule);
   let r0=st.start,r1=st.end;schs.forEach(s=>s.items.forEach(x=>{r0=Math.min(r0,x.start);r1=Math.max(r1,x.end)}));
