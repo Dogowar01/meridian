@@ -619,7 +619,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.5.0';
+const VERSION='1.6.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -1136,7 +1136,7 @@ main.addEventListener('submit',e=>{
   if(!form)return;
   e.preventDefault();
   const title=form.elements.title.value.trim(),due=form.elements.due.value||todayS();
-  const repeat=$('[name="repeat"]')?.value||'none';
+  const repeat=form.elements.repeat?.value||'none';
   if(!title)return;
   S.homeTasks.push({id:uid(),title,due,repeat,doneOn:null});
   save();render();
