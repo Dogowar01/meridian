@@ -1164,7 +1164,7 @@ matchMedia('(max-width:620px)').addEventListener('change',()=>{if(!drag)render()
 $('#ver').textContent='v'+VERSION;
 try{const seen=localStorage.getItem(KEY+'.ver');if(seen&&seen!==VERSION)setTimeout(()=>toast('Updated to v'+VERSION),600);localStorage.setItem(KEY+'.ver',VERSION)}catch(_){}
 try{
-  if('serviceWorker' in navigator&&/github\\.io$/.test(location.hostname)){
+  if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){
     const hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
       if(hadController&&!window.__meridianReloading){
