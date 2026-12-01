@@ -19,6 +19,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Improve service-worker cache versioning and update checks.
 - [x] Refresh an already-installed app when a new service worker takes control.
 - [ ] Review mobile layouts and existing planner interactions.
+- [ ] Refine typography, depth, card surfaces, and restrained accent glows without sacrificing readability.
 - [ ] Confirm backup/restore behaviour before adding new data types.
 
 ### Stage 2 — daily life
@@ -37,10 +38,12 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 - [x] Fix flexible block dragging so a moved block is anchored at its dropped time and stays there.
 - [x] Refine Today dashboard spacing, card hierarchy, and project scheduling controls.
 - [x] Apply visible weather-responsive colour atmospheres to the full daytime app background, with a distinct automatic night background; place the final background override after the main stylesheet so its background cannot be reset.
+- [x] Add a restrained visual refinement pass: richer display typography, layered surfaces, subtle glows, clearer active states, and softer depth.
 - [ ] Test desktop and phone layouts.
 - [ ] Verify day/night transitions and weather palette changes in live conditions.
 - [ ] Check keyboard, touch, accessibility, and offline behaviour.
 - [ ] Keep backup/restore dependable and document any device-sync limitations.
+- [ ] Investigate genuinely free iPhone web-push options; do not add a service with ongoing cost or unreliable delivery.
 
 ## Important data distinction
 GitHub Pages updates the app's code. It does not synchronise personal tasks between devices. Meridian currently stores data separately in each browser using localStorage. Any future cross-device sync must be designed explicitly and must not risk overwriting existing local data.
