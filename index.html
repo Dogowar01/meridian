@@ -2091,6 +2091,18 @@ body{background-image:var(--texture-concrete),var(--app-backdrop)!important;back
 :root[data-period="night"] .weather-card{background-image:var(--texture-paper),linear-gradient(115deg,#76521d,#504d3d 62%,#293d40)!important;background-size:360px 360px,cover!important;background-blend-mode:soft-light,normal!important}
 
 </style>
+<style id="meridian-material-strength">
+
+/* 2.3.2 — explicit vector material grain; no SVG filter dependency. */
+html,body{background-image:var(--texture-concrete),var(--app-backdrop)!important;background-size:512px 512px,cover!important;background-blend-mode:multiply,normal!important}
+.top{background-image:var(--texture-graphite),linear-gradient(135deg,#292e30,#171d20)!important;background-size:512px 512px,cover!important;background-blend-mode:soft-light,normal!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue,.banner{background-image:var(--texture-paper),linear-gradient(145deg,#eee8dc,#dcd5c8)!important;background-size:512px 512px,cover!important;background-blend-mode:multiply,normal!important}
+.weather-card{background-image:var(--texture-paper),linear-gradient(115deg,#d4c4a7,#e9e1d2 62%,#aebcba)!important;background-size:512px 512px,cover!important;background-blend-mode:multiply,normal!important}
+.nn>button:nth-child(2){background-image:var(--texture-graphite),linear-gradient(145deg,#35424a,#192329 78%)!important;background-size:512px 512px,cover!important;background-blend-mode:soft-light,normal!important}
+.fab{background-image:var(--texture-oxide),linear-gradient(145deg,#e65a43,#bd382e)!important;background-size:512px 512px,cover!important;background-blend-mode:multiply,normal!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue,:root[data-period="night"] .banner{background-image:var(--texture-graphite),linear-gradient(145deg,#2b3234,#202729)!important;background-size:512px 512px,cover!important;background-blend-mode:soft-light,normal!important}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2143,7 +2155,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.3.1';
+const VERSION='2.3.2';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
