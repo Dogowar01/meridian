@@ -55,3 +55,5 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 
 ## Important data distinction
 GitHub Pages updates the app's code. It does not synchronise personal tasks between devices. Meridian currently stores data separately in each browser using localStorage. Any future cross-device sync must be designed explicitly and must not risk overwriting existing local data.
+
+- [x] Fix 2.1.2 cascade conflict that flattened day/night/weather colours; restore distinct daylight and night palettes with weather-specific colour temperatures while retaining Tokyo accents.
