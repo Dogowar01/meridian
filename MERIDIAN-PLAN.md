@@ -36,7 +36,7 @@ Meridian should stay a calm, practical personal hub. Build on the existing plann
 ### Stage 4 — polish
 - [x] Fix flexible block dragging so a moved block is anchored at its dropped time and stays there.
 - [x] Refine Today dashboard spacing, card hierarchy, and project scheduling controls.
-- [x] Apply visible weather-responsive colour atmospheres to the full daytime app background, with a distinct automatic night background; remove the higher-specificity base background rule that masked the gradients.
+- [x] Apply visible weather-responsive colour atmospheres to the full daytime app background, with a distinct automatic night background; place the final background override after the main stylesheet so its background cannot be reset.
 - [ ] Test desktop and phone layouts.
 - [ ] Verify day/night transitions and weather palette changes in live conditions.
 - [ ] Check keyboard, touch, accessibility, and offline behaviour.
