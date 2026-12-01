@@ -97,10 +97,15 @@ main{flex:1;overflow:auto;position:relative;overscroll-behavior:contain}
 .q-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
 .q-empty{padding:10px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
-.tl{position:relative;height:1440px;margin-top:8px}
-.hr{position:absolute;left:52px;right:0;border-top:1px solid var(--line);pointer-events:none}
-.hr.half{border-top:1px dashed var(--line);opacity:.5}
-.hr span{position:absolute;left:-52px;top:-7px;width:46px;text-align:right;font-family:var(--mono);font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tl{position:relative;height:1440px;margin-top:8px;border-radius:12px;
+  background:
+    radial-gradient(ellipse 88% 330px at 58% 0%,rgba(255,203,61,.105),transparent 72%),
+    linear-gradient(90deg,transparent 0 52px,rgba(255,203,61,.025) 52px,rgba(255,203,61,.012) 100%)}
+.hr{position:absolute;left:52px;right:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));pointer-events:none;
+  filter:drop-shadow(0 0 3px rgba(255,203,61,.18))}
+.hr.half{border-top:1px dashed color-mix(in srgb,var(--gold) 14%,var(--line));opacity:.62;filter:none}
+.hr span{position:absolute;left:-52px;top:-7px;width:46px;text-align:right;font-family:var(--mono);font-size:10px;color:#e9c979;
+  text-shadow:0 0 9px rgba(255,203,61,.38);font-variant-numeric:tabular-nums}
 .off{position:absolute;left:52px;right:0;pointer-events:none;
   background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--line) 55%,transparent) 0 1px,transparent 1px 9px)}
 .area{position:absolute;left:56px;right:0;top:0;bottom:0;cursor:copy}
@@ -116,7 +121,12 @@ main{flex:1;overflow:auto;position:relative;overscroll-behavior:contain}
 .blk.short .t{white-space:nowrap}
 .blk.done{opacity:.42}
 .blk.done .t{text-decoration:line-through}
-.blk.live{box-shadow:0 0 0 1px var(--c),0 0 22px -6px var(--c)}
+.blk.live{z-index:20;transform:translateY(-3px) scale(1.012);border-color:color-mix(in srgb,var(--gold) 62%,var(--c));
+  box-shadow:0 12px 26px rgba(0,0,0,.38),0 0 0 1px color-mix(in srgb,var(--gold) 58%,var(--c)),
+    0 0 28px -5px var(--gold),inset 0 1px 0 rgba(255,255,255,.13);
+  animation:liveFloat 4.2s ease-in-out infinite}
+@keyframes liveFloat{0%,100%{transform:translateY(-3px) scale(1.012)}50%{transform:translateY(-6px) scale(1.012)}}
+@media(prefers-reduced-motion:reduce){.blk.live{animation:none;transform:translateY(-3px)}}
 .blk .rs{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:ns-resize;touch-action:none}
 .blk .rs::after{content:"";position:absolute;left:50%;bottom:3px;width:20px;height:2px;margin-left:-10px;border-radius:1px;background:var(--c);opacity:0;transition:opacity .15s}
 .blk:hover .rs::after{opacity:.8}
@@ -650,7 +660,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.8.1';
+const VERSION='1.8.2';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
