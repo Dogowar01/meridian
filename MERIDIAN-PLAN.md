@@ -61,3 +61,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] Fix daylight Glance contrast in 2.1.3: keep the NEXT appointment title and timing light against its dark Tokyo panel.
 
 - [x] Reorder Glance in 2.1.4: place Today's agenda and Where the day goes directly below weather, ahead of priorities and other personal sections.
+
+- [x] Refine the daylight colour system in 2.1.5: replace flat bright blue-white with an atmospheric blue-hour pearl palette, muted lavender haze, softer surfaces, and restrained Tokyo pink/cyan accents; retain weather-specific variations and preserve the dark night theme.
