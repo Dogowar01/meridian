@@ -676,7 +676,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='1.9.0';
+const VERSION='1.9.1';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -1195,8 +1195,7 @@ document.addEventListener('pointerup',()=>{
   mutate(d.mode==='move'?'Moved':'Resized',()=>{
     if(b.type==='fixed'){const t=isRep(b)?detach(b,d.date):b;if(d.mode==='move')t.start=d.ns;else t.dur=d.ne-d.s0}
     else if(d.mode==='resize')b.dur=d.ne-d.s0;
-    else if(b.anchor!=null)b.anchor=d.ns;
-    else reorderTo(b,d.date,d.ns);
+    else b.anchor=d.ns;
   });
 });
 document.addEventListener('pointercancel',()=>{if(!drag)return;clearTimeout(drag.timer);const a=drag.active;drag=null;if(a)render()});
