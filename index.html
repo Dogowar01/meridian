@@ -551,6 +551,21 @@ body{font-size:17px;line-height:1.4}
 .home-add-bottom select{font-size:14px}
 @media(max-width:480px){.home-card{padding:14px}.home-add{grid-template-columns:minmax(0,1fr) 112px}.home-add .inp{font-size:14px}.home-name{font-size:15.5px}}
 
+/* ---------- personal projects ---------- */
+.project-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.project-card h3{font-family:var(--display);font-size:23px;font-weight:400;margin:0 0 10px}
+.project-list{display:flex;flex-direction:column}
+.project-row{padding:11px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.project-title{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.project-area{font-family:var(--mono);font-size:12px;color:var(--verd)}
+.project-next{grid-column:1/-1;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:14px;padding:7px 2px}
+.project-next::placeholder{color:var(--faint)}
+.project-state{background:var(--bg);border:1px solid var(--line2);border-radius:7px;color:var(--muted);padding:6px;font:inherit;font-size:12px}
+.project-add{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;margin-top:12px}
+.project-add .inp{font-size:15px;padding:10px}
+.project-empty{padding:12px 0;color:var(--muted);font-size:14px}
+@media(max-width:480px){.project-card{padding:14px}.project-add{grid-template-columns:minmax(0,1fr) 112px}.project-add .inp{font-size:14px}}
+
 /* ---------- today weather ---------- */
 .weather-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(115deg,color-mix(in srgb,var(--verd) 12%,var(--surface)),var(--surface) 72%)}
 .weather-card::after{content:"";position:absolute;width:150px;height:150px;right:-54px;top:-78px;border:1px solid color-mix(in srgb,var(--verd) 18%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--verd) 4%,transparent),0 0 0 38px color-mix(in srgb,var(--verd) 3%,transparent);pointer-events:none}
@@ -665,6 +680,7 @@ function load(){
   S.priorities=S.priorities&&typeof S.priorities==='object'?S.priorities:{};
   S.meals=S.meals&&typeof S.meals==='object'?S.meals:{};
   S.homeTasks=Array.isArray(S.homeTasks)?S.homeTasks:[];
+  S.projects=Array.isArray(S.projects)?S.projects:[];
   try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month'].includes(u.view))UI.view=u.view}catch(e){}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -961,6 +977,17 @@ function monthHTML(date){
   }
   return h+'</div></div>';
 }
+function projectsHTML(){
+  const projects=S.projects.filter(p=>p.status!=='done');
+  let h=`<section class="project-card" aria-label="My projects"><h3>My projects &amp; interests</h3><div class="project-list">`;
+  if(!projects.length)h+=`<div class="project-empty">Keep your writing, photography, studio work and hobbies moving one small step at a time.</div>`;
+  projects.forEach(p=>{
+    h+=`<div class="project-row" data-project-row="${esc(p.id)}"><div><div class="project-title">${esc(p.title)}</div><div class="project-area">${esc(p.area||'Other')}</div></div><select class="project-state" data-project-status="${esc(p.id)}" aria-label="Status for ${esc(p.title)}"><option value="active"${p.status==='active'?' selected':''}>Active</option><option value="paused"${p.status==='paused'?' selected':''}>Paused</option><option value="done">Completed</option></select><input class="project-next" type="text" maxlength="120" data-project-next="${esc(p.id)}" value="${esc(p.next||'')}" placeholder="Next small step…" aria-label="Next step for ${esc(p.title)}"></div>`;
+  });
+  h+=`</div><form class="project-add" id="project-add-form" data-project-form><input class="inp" name="title" maxlength="80" placeholder="Add a project or interest…" aria-label="Project name" required><select class="inp" name="area" aria-label="Project area"><option>Writing</option><option>Signal9 Studio</option><option>Photography</option><option>Apps</option><option>Home &amp; garden</option><option>Hobbies</option><option>Other</option></select></form><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn" type="submit" form="project-add-form">Add project</button></div></section>`;
+  return h;
+}
+
 function homeTaskDue(task,date){
   if(date<task.due)return false;
   if(task.repeat==='daily')return true;
@@ -1020,6 +1047,7 @@ function glanceHTML(date){
   if(isT)h+=prioritiesHTML(date);
   if(isT)h+=mealsHTML(date);
   if(isT)h+=homeTasksHTML(date);
+  if(isT)h+=projectsHTML();
   /* agenda */
   h+=`<section class="gsec"><h3><span>${isT?"Today's":'Day'} agenda</span><span>${fmtDur(its.reduce((a,x)=>a+x.end-x.start,0))}</span></h3><div class="ag">`;
   if(!its.length&&!sch.overflow.length)h+=`<div class="ag-empty">Nothing planned. Tap + to add a block.</div>`;
@@ -1114,6 +1142,8 @@ document.addEventListener('pointercancel',()=>{if(!drag)return;clearTimeout(drag
 
 /* ---------- main clicks ---------- */
 main.addEventListener('change',e=>{
+  const status=e.target.closest('[data-project-status]');
+  if(status){const p=S.projects.find(x=>x.id===status.dataset.projectStatus);if(p){p.status=status.value;save();render()}return}
   const meal=e.target.closest('[data-meal-input]');
   if(meal){
     const date=meal.dataset.date,key=meal.dataset.mealInput;
@@ -1132,14 +1162,27 @@ main.addEventListener('change',e=>{
   save();
 });
 main.addEventListener('submit',e=>{
-  const form=e.target.closest('[data-home-form]');
-  if(!form)return;
-  e.preventDefault();
-  const title=form.elements.title.value.trim(),due=form.elements.due.value||todayS();
-  const repeat=form.elements.repeat?.value||'none';
-  if(!title)return;
-  S.homeTasks.push({id:uid(),title,due,repeat,doneOn:null});
-  save();render();
+  const home=e.target.closest('[data-home-form]');
+  if(home){
+    e.preventDefault();
+    const title=home.elements.title.value.trim(),due=home.elements.due.value||todayS();
+    const repeat=home.elements.repeat?.value||'none';
+    if(!title)return;
+    S.homeTasks.push({id:uid(),title,due,repeat,doneOn:null});
+    save();render();return;
+  }
+  const project=e.target.closest('[data-project-form]');
+  if(project){
+    e.preventDefault();
+    const title=project.elements.title.value.trim();
+    if(!title)return;
+    S.projects.push({id:uid(),title,area:project.elements.area.value,next:'',status:'active'});
+    save();render();
+  }
+});
+main.addEventListener('input',e=>{
+  const next=e.target.closest('[data-project-next]');
+  if(next){const p=S.projects.find(x=>x.id===next.dataset.projectNext);if(p){p.next=next.value.slice(0,120);save()}}
 });
 main.addEventListener('click',e=>{
   const done=e.target.closest('[data-home-done]');
@@ -1314,7 +1357,7 @@ sr.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(_){fb()}return}
     if(d.act==='restore'){
       try{const p=JSON.parse($('#s-restore').value);if(!p||!Array.isArray(p.blocks))throw 0;
-        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{};S.meals=p.meals&&typeof p.meals==='object'?p.meals:{};S.homeTasks=Array.isArray(p.homeTasks)?p.homeTasks:[]});closeSheet()}
+        mutate('Restored',()=>{S.blocks=p.blocks;if(p.settings)Object.assign(S.settings,p.settings);S.priorities=p.priorities&&typeof p.priorities==='object'?p.priorities:{};S.meals=p.meals&&typeof p.meals==='object'?p.meals:{};S.homeTasks=Array.isArray(p.homeTasks)?p.homeTasks:[];S.projects=Array.isArray(p.projects)?p.projects:[]});closeSheet()}
       catch(_){toast("That text isn't a Meridian backup")}
       return}
     return;
