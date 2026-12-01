@@ -72,3 +72,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] 2.2.0 Industrial Editorial visual overhaul: concrete-grey canvas, graphite header, industrial ochre, oxide red and mineral blue accents, sharper modular panels, restrained surface grain, coordinated day/night palettes, and revised planner/card/form/navigation styling. No data model or planner logic changes.
 
 - [x] 2.2.1 tactile material pass: apply the industrial editorial system at the true end of the cascade; add warm concrete grain, layered surface lighting, stronger directional panel shadows, material-like edges, deep graphite Now/Next contrast, and a warm weather panel. Preserve data and planner logic.
+
+- [x] 2.2.2 masthead contrast correction: dark graphite header with high-contrast ivory date and readable metadata; replace hard offset card/button shadows with layered, softly fading ambient shadows for both day and night.
