@@ -2103,6 +2103,161 @@ html,body{background-image:var(--texture-concrete),var(--app-backdrop)!important
 :root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue,:root[data-period="night"] .banner{background-image:var(--texture-graphite),linear-gradient(145deg,#2b3234,#202729)!important;background-size:512px 512px,cover!important;background-blend-mode:soft-light,normal!important}
 
 </style>
+<style id="meridian-field-journal">
+
+/* =========================================================
+   MERIDIAN 3.0 — SIGNAL9 FIELD JOURNAL
+   Research-led direction: editorial hierarchy + a restrained,
+   memorable graphic system. Real utility first; no fake materials.
+   ========================================================= */
+:root{
+ --bg:#eeeae1;--surface:#faf8f2;--raise:#e3ded3;
+ --line:#c9c2b5;--line2:#8f897e;
+ --fg:#202523;--muted:#606761;--faint:#85877f;
+ --gold:#d6a12d;--copper:#e45137;--verd:#416b70;
+ --rose:#c84c3c;--slate:#4f7181;--moss:#78876b;--plum:#84778a;
+ --danger:#b83b30;--on-accent:#fffaf1;
+ --app-backdrop:#eeeae1;
+}
+:root[data-period="day"]{
+ color-scheme:light;
+ --bg:#eeeae1;--surface:#faf8f2;--raise:#e3ded3;
+ --line:#c9c2b5;--line2:#8f897e;
+ --fg:#202523;--muted:#606761;--faint:#85877f;
+ --gold:#d6a12d;--copper:#e45137;--verd:#416b70;
+ --rose:#c84c3c;--slate:#4f7181;--moss:#78876b;--plum:#84778a;
+ --danger:#b83b30;--on-accent:#fffaf1;
+ --app-backdrop:#eeeae1;
+}
+:root[data-period="night"]{
+ color-scheme:dark;
+ --bg:#171e20;--surface:#222b2c;--raise:#2c3737;
+ --line:#414d4b;--line2:#64706b;
+ --fg:#f2eee5;--muted:#c0c4bb;--faint:#929b92;
+ --gold:#e1b34b;--copper:#ed684e;--verd:#78a4a0;
+ --rose:#e16a56;--slate:#88a8b1;--moss:#a4b18a;--plum:#b0a0b6;
+ --danger:#f0806d;--on-accent:#171e20;
+ --app-backdrop:#171e20;
+}
+html,body{background:var(--bg)!important;background-image:none!important;color:var(--fg)!important}
+body{font-family:var(--text);letter-spacing:-.012em}
+body::before{display:none!important}
+#main,.stage{background:transparent!important}
+.top{
+ background:var(--bg)!important;color:var(--fg)!important;
+ border:0!important;border-bottom:1px solid var(--line)!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding-top:calc(17px + env(safe-area-inset-top,0px))!important;
+ padding-bottom:15px!important;
+}
+.top::before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;background:var(--copper)}
+.top::after{display:none!important}
+.top .brand{color:var(--fg)!important;font-family:var(--mono);font-size:10px;letter-spacing:.24em;font-weight:600}
+.top .brand::before{background:var(--copper)!important;box-shadow:none!important;border-radius:1px!important}
+.top .ver{color:var(--muted)!important}
+.top .title{color:var(--fg)!important;text-shadow:none!important;font-family:var(--display);font-weight:400;letter-spacing:-.055em;line-height:1.02}
+.top .sub{color:var(--muted)!important;font-family:var(--mono);font-size:11px;letter-spacing:0}
+.ctrls .btn{
+ background:transparent!important;color:var(--fg)!important;
+ border:1px solid var(--line2)!important;border-radius:3px!important;
+ box-shadow:none!important;font-weight:600;
+}
+.ctrls .btn:hover{background:var(--raise)!important;border-color:var(--fg)!important}
+.seg{background:transparent!important;border:1px solid var(--line2)!important;border-radius:3px!important;padding:2px!important;gap:2px!important;box-shadow:none!important}
+.seg button{background:transparent!important;color:var(--muted)!important;border-radius:1px!important;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+.seg button[aria-pressed="true"]{background:var(--fg)!important;color:var(--bg)!important;box-shadow:none!important}
+.stage{padding-top:17px!important;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+.glance,.gcol{gap:17px!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue,.banner{
+ background:var(--surface)!important;background-image:none!important;
+ color:var(--fg)!important;border:1px solid var(--line)!important;
+ border-radius:4px!important;box-shadow:none!important;
+}
+.glance .gsec{padding:17px!important}
+.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+ content:"";position:absolute;top:0;left:0;width:4px!important;height:100%!important;
+ background:var(--copper)!important;box-shadow:none!important;opacity:1!important;
+}
+.gsec h3,.brief-kicker,.week-pulse-head{color:var(--muted)!important;font-family:var(--mono);font-size:10px;letter-spacing:.14em;font-weight:600}
+.gsec h3 b{color:var(--copper)!important}
+.nn{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1px!important;background:var(--line)!important;border:1px solid var(--line)!important;border-radius:4px!important;overflow:hidden;box-shadow:none!important}
+.nn>button{min-width:0;padding:15px!important;background:var(--surface)!important;background-image:none!important;border:0!important;border-radius:0!important;text-align:left}
+.nn>button:first-child{background:var(--raise)!important}
+.nn>button:nth-child(2){background:var(--fg)!important;color:var(--bg)!important}
+.nn>button:nth-child(2) .lab{color:var(--gold)!important}
+.nn>button:nth-child(2) .big{color:var(--bg)!important}
+.nn>button:nth-child(2) .det{color:color-mix(in srgb,var(--bg) 72%,var(--fg))!important}
+.nn .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em}
+.nn .big{font-family:var(--display);font-size:clamp(21px,4.6vw,28px);line-height:1.08;font-weight:400;overflow-wrap:anywhere}
+.nn .det{font-family:var(--mono);font-size:11px}
+.weather-card{
+ background:var(--verd)!important;background-image:none!important;color:#fff!important;
+ border:0!important;border-radius:4px!important;box-shadow:none!important;
+}
+.weather-card *{color:inherit}
+.weather-card .weather-place,.weather-card .weather-desc,.weather-card .weather-meta{color:rgba(255,255,255,.82)!important}
+.weather-card .weather-rain,.weather-card a,.weather-card button{color:#f1c66a!important}
+.weather-card::after{border-color:rgba(255,255,255,.2)!important;box-shadow:none!important}
+.brief-card,.week-pulse{padding:17px!important;background:var(--surface)!important}
+.brief-top,.week-pulse-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.brief-date{color:var(--muted)!important}
+.brief-focus{border-color:var(--line)!important;padding:14px 0!important}
+.brief-focus-title{color:var(--fg)!important;font-family:var(--display);font-size:25px;letter-spacing:-.025em}
+.brief-focus-detail,.brief-metrics span,.week-pulse-metrics span{color:var(--muted)!important}
+.brief-metrics b,.week-pulse-metrics b{color:var(--fg)!important}
+.brief-warning,.week-pulse-warning{background:#f3ddd4!important;color:#9c3d2e!important;border-radius:2px!important}
+.ag-row{border-color:var(--line)!important;border-radius:0!important}
+.ag-row.cur{background:color-mix(in srgb,var(--gold) 14%,var(--surface))!important;box-shadow:inset 3px 0 var(--gold)!important}
+.agtime,.agdur{font-family:var(--mono)}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:17px!important}
+.priority-head h3,.meal-card h3,.home-head h3,.project-card h3,.shopping-card h3{color:var(--fg)!important}
+.priority-input,.meal-input,.project-next,.inp{
+ background:transparent!important;color:var(--fg)!important;border-color:var(--line)!important;
+ border-radius:2px!important;box-shadow:none!important;
+}
+.priority-input:focus,.meal-input:focus,.project-next:focus,.inp:focus{border-color:var(--copper)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--copper) 15%,transparent)!important}
+.project-summary b,.project-card h3{color:var(--fg)!important}
+.project-progress{background:var(--line)!important;border-radius:0!important}
+.project-progress i{background:linear-gradient(90deg,var(--copper),var(--gold),var(--verd))!important;border-radius:0!important}
+.week-pulse-bars i{background:var(--line)!important;border-radius:0!important}
+.week-pulse-bars em{background:var(--copper)!important;border-radius:0!important}
+.blk{border-radius:2px!important;box-shadow:none!important}
+.blk.fixed{border-left:4px solid rgba(0,0,0,.22)!important}
+.blk.flex{border-style:dashed!important}
+.sheet{background:var(--surface)!important;background-image:none!important;color:var(--fg)!important;border:1px solid var(--line)!important;border-radius:8px 8px 0 0!important;box-shadow:0 -12px 34px rgba(0,0,0,.18)!important}
+.sh-top h2,.setrow p{color:var(--fg)!important}
+.lb{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)!important}
+.kind button,.chips button{border-radius:3px!important}
+.primary{background:var(--copper)!important;color:white!important;border:0!important;border-radius:3px!important;box-shadow:none!important}
+.fab{width:58px!important;height:58px!important;border-radius:4px!important;background:var(--copper)!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:0 5px 16px rgba(30,25,20,.2)!important}
+.toast{border-radius:3px!important}
+.banner{border-radius:3px!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
+:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue,:root[data-period="night"] .banner{
+ background:var(--surface)!important;background-image:none!important;color:var(--fg)!important;border-color:var(--line)!important;box-shadow:none!important;
+}
+:root[data-period="night"] .brief-focus-title,:root[data-period="night"] .brief-metrics b,:root[data-period="night"] .week-pulse-metrics b,
+:root[data-period="night"] .priority-head h3,:root[data-period="night"] .meal-card h3,:root[data-period="night"] .home-head h3,
+:root[data-period="night"] .project-card h3,:root[data-period="night"] .shopping-card h3{color:var(--fg)!important}
+:root[data-period="night"] .brief-date,:root[data-period="night"] .brief-focus-detail,
+:root[data-period="night"] .brief-metrics span,:root[data-period="night"] .week-pulse-metrics span{color:var(--muted)!important}
+:root[data-period="night"] .weather-card{background:var(--verd)!important;background-image:none!important}
+:root[data-period="night"] .priority-input,:root[data-period="night"] .meal-input,:root[data-period="night"] .project-next,:root[data-period="night"] .inp{background:transparent!important;color:var(--fg)!important;border-color:var(--line)!important}
+@media(max-width:620px){
+ .top{padding-left:16px!important;padding-right:16px!important}
+ .stage{padding-left:12px!important;padding-right:12px!important}
+ .glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:14px!important}
+ .nn>button{padding:13px!important}
+ .nn .big{font-size:clamp(20px,5vw,25px)}
+ .fab{width:56px!important;height:56px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ctrls .btn,.seg button,.primary,.fab,.ag-row,.blk{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+ .ctrls .btn:active,.primary:active,.fab:active{transform:translateY(1px)}
+}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2155,7 +2310,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.3.2';
+const VERSION='3.0.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
