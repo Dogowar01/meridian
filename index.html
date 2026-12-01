@@ -1858,6 +1858,154 @@ main,#main,.stage{background:transparent!important}
 :root[data-period="day"][data-weather="snow"]{--day-base:#203b50;--day-glow:rgba(166,220,246,.55);--day-haze:rgba(114,174,212,.32)}
 :root[data-period="day"][data-weather="storm"]{--day-base:#251d3e;--day-glow:rgba(151,112,220,.58);--day-haze:rgba(100,79,177,.34)}
 :root[data-period="day"][data-weather="neutral"]{--day-base:#20354a;--day-glow:rgba(112,167,209,.42);--day-haze:rgba(84,127,170,.24)}
+
+/* 2.2.1 — tactile material pass. This block is deliberately the final stylesheet rule-set. */
+:root{
+ --bg:#d0cbc0;--surface:#e9e3d7;--raise:#d8d1c4;--line:#aaa294;--line2:#756f65;
+ --fg:#202327;--muted:#555955;--faint:#77766f;
+ --gold:#e7a51e;--copper:#d84d36;--verd:#397d88;--rose:#c54d3f;--slate:#506d79;
+ --app-backdrop:
+  radial-gradient(ellipse at 14% 9%,rgba(238,185,85,.22),transparent 38%),
+  radial-gradient(ellipse at 90% 76%,rgba(70,93,99,.16),transparent 44%),
+  repeating-linear-gradient(0deg,rgba(45,42,36,.025) 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#c9c5bb,#e1dbcf 48%,#c8c3b8);
+}
+:root[data-period="day"]{
+ color-scheme:light;
+ --bg:#d0cbc0;--surface:#e9e3d7;--raise:#d8d1c4;--line:#aaa294;--line2:#756f65;
+ --fg:#202327;--muted:#555955;--faint:#77766f;
+ --gold:#e7a51e;--copper:#d84d36;--verd:#397d88;--rose:#c54d3f;--slate:#506d79;
+ --app-backdrop:
+  radial-gradient(ellipse at 14% 9%,rgba(238,185,85,.22),transparent 38%),
+  radial-gradient(ellipse at 90% 76%,rgba(70,93,99,.16),transparent 44%),
+  repeating-linear-gradient(0deg,rgba(45,42,36,.025) 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#c9c5bb,#e1dbcf 48%,#c8c3b8);
+}
+:root[data-period="night"]{
+ color-scheme:dark;
+ --bg:#171b1e;--surface:#252a2d;--raise:#303638;--line:#454a49;--line2:#656963;
+ --fg:#f0e9dc;--muted:#c2bbae;--faint:#918f86;
+ --gold:#e9b43e;--copper:#e05a43;--verd:#62a0a7;--rose:#e16b59;--slate:#7f9aa0;
+ --app-backdrop:
+  radial-gradient(ellipse at 14% 9%,rgba(185,112,43,.14),transparent 40%),
+  radial-gradient(ellipse at 90% 76%,rgba(52,104,111,.14),transparent 44%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#24292b,#15191c 68%,#202426);
+}
+html,body{background-color:var(--bg)!important;background-image:var(--app-backdrop)!important;background-attachment:scroll!important;color:var(--fg)!important}
+body{position:relative;isolation:isolate}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:
+  repeating-linear-gradient(0deg,rgba(32,29,24,.08) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 5px);
+ mix-blend-mode:multiply;
+}
+.top{
+ background:
+  linear-gradient(112deg,rgba(255,255,255,.035),transparent 42%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+  #202529!important;
+ color:#f1eadf!important;
+ border-bottom:5px solid var(--gold)!important;
+ box-shadow:0 8px 0 rgba(30,29,26,.15),0 16px 28px rgba(34,31,26,.16)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.top::after{display:none!important}
+.top .title{color:#f3ede2!important;text-shadow:0 2px 0 rgba(0,0,0,.25)!important}
+.top .sub{color:#c5beb2!important}
+.top .brand{color:#e9b43e!important}
+.top .ver{color:#b4b1aa!important}
+.top .btn{background:#30373a!important;color:#f0e9dc!important;border-color:#60645f!important;box-shadow:2px 3px 0 rgba(0,0,0,.28)!important}
+.top .seg{background:#151a1d!important;border-color:#656963!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)!important}
+.top .seg button{background:#343a3b!important;color:#d2cbbf!important;border-radius:2px!important}
+.top .seg button[aria-pressed="true"]{background:linear-gradient(135deg,#f0b632,#cf8419)!important;color:#252522!important;box-shadow:inset 0 1px rgba(255,255,255,.4),2px 3px 0 rgba(0,0,0,.25)!important}
+.stage{background:transparent!important}
+.glance .gsec,.brief-card,.week-pulse,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.queue{
+ border:1px solid var(--line2)!important;border-radius:5px!important;
+ background:
+  linear-gradient(135deg,rgba(255,255,255,.42),transparent 35%),
+  repeating-linear-gradient(0deg,rgba(57,48,36,.025) 0 1px,transparent 1px 4px),
+  var(--surface)!important;
+ box-shadow:3px 4px 0 rgba(38,34,28,.18),6px 9px 18px rgba(38,34,28,.11),inset 0 1px rgba(255,255,255,.68)!important;
+}
+.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+ width:74px!important;height:5px!important;left:0!important;top:0!important;
+ background:linear-gradient(90deg,var(--gold) 0 58%,var(--copper) 58% 78%,var(--slate) 78%)!important;
+ box-shadow:0 2px 3px rgba(0,0,0,.15)!important;opacity:1!important;
+}
+.glance .gsec{padding:17px!important}
+.gsec h3{color:#555951!important;text-shadow:0 1px rgba(255,255,255,.65)!important}
+.nn{border:1px solid #6d6b63!important;background:#6d6b63!important;border-radius:3px!important;gap:2px!important;box-shadow:2px 3px 0 rgba(0,0,0,.18)!important}
+.nn>button{border-radius:1px!important;background:linear-gradient(145deg,#f2eee4,#d8d2c6)!important;box-shadow:inset 0 1px rgba(255,255,255,.75)!important}
+.nn>button:first-child{background:linear-gradient(145deg,#f4f0e7,#ddd7ca)!important}
+.nn>button:nth-child(2){background:linear-gradient(145deg,#34414a,#1c252c)!important;box-shadow:inset 0 1px rgba(255,255,255,.15),inset 0 -12px 24px rgba(0,0,0,.22)!important}
+.nn>button:nth-child(2) .lab{color:#edb53c!important}
+.nn>button:nth-child(2) .big{color:#f3ece0!important}
+.nn>button:nth-child(2) .det{color:#c6c5bc!important}
+.weather-card{
+ border:1px solid #77736a!important;border-radius:5px!important;
+ background:
+  linear-gradient(115deg,rgba(234,170,51,.90),rgba(221,207,178,.88) 62%,rgba(92,117,120,.24)),
+  repeating-linear-gradient(0deg,rgba(39,37,32,.07) 0 1px,transparent 1px 4px)!important;
+ color:#25282a!important;
+ box-shadow:3px 4px 0 rgba(38,34,28,.2),7px 10px 18px rgba(38,34,28,.13),inset 0 1px rgba(255,255,255,.55)!important;
+}
+.weather-card::after{border-color:rgba(37,39,39,.28)!important;box-shadow:0 0 0 18px rgba(37,39,39,.055),0 0 0 38px rgba(37,39,39,.035)!important}
+.weather-card .weather-place,.weather-card .weather-desc,.weather-card .weather-meta{color:#424744!important}
+.weather-card .weather-rain,.weather-card .weather-meta a,.weather-card .weather-meta button{color:#315f66!important}
+.brief-card,.week-pulse{background:linear-gradient(135deg,#eee8da,#dcd5c8)!important}
+.brief-top,.week-pulse-head{color:#555951!important}
+.brief-date{color:#545852!important}
+.brief-focus{border-color:#aaa294!important}
+.brief-focus-title,.brief-metrics b,.week-pulse-metrics b{color:#202327!important}
+.brief-focus-detail,.brief-metrics span,.week-pulse-metrics span{color:#5c605b!important}
+.brief-warning,.week-pulse-warning{background:#ead0c4!important;color:#963e31!important;border-radius:2px!important}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{background:linear-gradient(145deg,#eee9df,#ddd7ca)!important}
+.priority-head h3,.meal-card h3,.home-head h3,.project-card h3,.shopping-card h3{color:#25282a!important}
+.priority-item,.meal-row,.home-item,.project-row,.shopping-item{border-color:#b9b1a3!important}
+.priority-input,.meal-input,.project-next,.inp{
+ background:rgba(250,247,239,.82)!important;color:#24282a!important;
+ border:1px solid #a49c8e!important;border-radius:3px!important;
+ box-shadow:inset 0 2px 4px rgba(47,41,32,.10),0 1px rgba(255,255,255,.65)!important;
+}
+.priority-check,.home-tick,.shopping-check{border-radius:2px!important;background:#e0d9cc!important;border-color:#77776f!important}
+.priority-check[aria-pressed="true"],.home-tick[aria-pressed="true"],.shopping-check[aria-pressed="true"]{background:#557d76!important;border-color:#456960!important}
+.project-progress{height:6px!important;background:#b9b2a5!important;border-radius:1px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)!important}
+.project-progress i{background:linear-gradient(90deg,#e7a51e 0 52%,#d84d36 52% 76%,#397d88 76%)!important;border-radius:1px!important}
+.ag-row{border-color:#b8b1a5!important}
+.ag-row.cur{background:linear-gradient(90deg,rgba(231,165,30,.24),transparent)!important;box-shadow:inset 4px 0 #e7a51e!important}
+.mk{border-radius:2px!important;box-shadow:1px 1px 2px rgba(0,0,0,.2)!important}
+.blk{border-radius:2px!important;box-shadow:2px 3px 0 rgba(24,25,24,.22),inset 0 1px rgba(255,255,255,.24)!important}
+.blk.fixed{border-width:1px 1px 1px 4px!important}
+.blk.flex{border-style:dashed!important}
+.queue{background:linear-gradient(145deg,#e9e3d7,#d7d0c3)!important}
+.sheet{background:linear-gradient(145deg,#eee8dc,#d8d1c4)!important;border:1px solid #77736a!important;box-shadow:0 -8px 0 rgba(36,33,27,.12),0 -18px 50px rgba(20,20,18,.32)!important}
+.primary,.fab{border-radius:3px!important;box-shadow:3px 4px 0 rgba(28,28,26,.28),inset 0 1px rgba(255,255,255,.4)!important}
+.fab{background:linear-gradient(145deg,#e65a43,#bd382e)!important;border:1px solid #f0a28b!important}
+.banner{background:#e9e3d7!important;border:1px solid #81796d!important;box-shadow:3px 4px 0 rgba(38,34,28,.15)!important}
+:root[data-period="night"] .glance .gsec,:root[data-period="night"] .brief-card,:root[data-period="night"] .week-pulse,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,:root[data-period="night"] .home-card,
+:root[data-period="night"] .project-card,:root[data-period="night"] .shopping-card,:root[data-period="night"] .queue{
+ background:linear-gradient(135deg,rgba(255,255,255,.045),transparent 38%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),#282e30!important;
+ border-color:#62665f!important;box-shadow:3px 4px 0 rgba(0,0,0,.4),7px 10px 20px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)!important;
+}
+:root[data-period="night"] .priority-head h3,:root[data-period="night"] .meal-card h3,:root[data-period="night"] .home-head h3,
+:root[data-period="night"] .project-card h3,:root[data-period="night"] .shopping-card h3,
+:root[data-period="night"] .brief-focus-title,:root[data-period="night"] .brief-metrics b,:root[data-period="night"] .week-pulse-metrics b{color:#f0e9dc!important}
+:root[data-period="night"] .brief-top,:root[data-period="night"] .week-pulse-head,:root[data-period="night"] .brief-date,
+:root[data-period="night"] .brief-focus-detail,:root[data-period="night"] .brief-metrics span,:root[data-period="night"] .week-pulse-metrics span{color:#c2bbae!important}
+:root[data-period="night"] .brief-focus{border-color:#62665f!important}
+:root[data-period="night"] .weather-card{background:linear-gradient(115deg,#76521d,#504d3d 62%,#293d40)!important;color:#f1eadc!important}
+:root[data-period="night"] .weather-card .weather-place,:root[data-period="night"] .weather-card .weather-desc,:root[data-period="night"] .weather-card .weather-meta{color:#e0d7c5!important}
+:root[data-period="night"] .priority-input,:root[data-period="night"] .meal-input,:root[data-period="night"] .project-next,:root[data-period="night"] .inp{background:#30383a!important;color:#f0e9dc!important;border-color:#62665f!important}
+@media(max-width:620px){
+ .stage{padding-left:12px;padding-right:12px}
+ .glance .gsec,.brief-card,.week-pulse{padding:13px!important}
+ .priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:14px!important}
+ .top{padding-left:16px!important;padding-right:16px!important}
+}
+
 </style>
 
 </head>
@@ -1912,7 +2060,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.2.0';
+const VERSION='2.2.1';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
