@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b13">
+<meta name="theme-color" content="#22282d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1048,6 +1048,209 @@ body{
 @supports(min-height:100dvh){body{min-height:100dvh}}
 .stage{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
+
+/* =========================================================
+   MERIDIAN 2.2 — INDUSTRIAL EDITORIAL
+   Reference-led visual overhaul: concrete, ink, ochre, oxide red and mineral blue.
+   Functional surfaces stay quiet; expressive colour is used as structure.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --bg:#d8d6d0;--surface:#f0eee8;--raise:#e5e2da;
+  --line:#b9b5ab;--line2:#8e8a81;
+  --fg:#20252a;--muted:#5d6265;--faint:#777b7c;
+  --gold:#e4a51f;--copper:#d94c3f;--verd:#2f8da1;
+  --rose:#c84b45;--slate:#537c8b;--moss:#788b63;--plum:#82758a;
+  --danger:#b9342e;--on-accent:#171b1f;
+  --app-backdrop:linear-gradient(135deg,#d6d4ce 0%,#e3e0d8 48%,#cbc9c2 100%);
+  --display:'Fraunces',Georgia,serif;
+  --text:'DM Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+:root[data-period="day"]{
+  color-scheme:light;
+  --bg:#d8d6d0;--surface:#f0eee8;--raise:#e4e1d9;
+  --line:#b9b5ab;--line2:#8e8a81;
+  --fg:#20252a;--muted:#5d6265;--faint:#777b7c;
+  --gold:#e4a51f;--copper:#d94c3f;--verd:#2f8da1;
+  --rose:#c84b45;--slate:#537c8b;--moss:#788b63;--plum:#82758a;
+  --on-accent:#171b1f;
+  --app-backdrop:
+    radial-gradient(ellipse 75% 48% at 0% 0%,rgba(226,166,42,.15),transparent 72%),
+    radial-gradient(ellipse 60% 55% at 100% 70%,rgba(72,125,139,.10),transparent 74%),
+    linear-gradient(135deg,#d8d6d0 0%,#e5e2da 48%,#cfcdc6 100%);
+}
+:root[data-period="night"]{
+  color-scheme:dark;
+  --bg:#1d2227;--surface:#292f34;--raise:#343a3e;
+  --line:#454b4d;--line2:#626968;
+  --fg:#f0eee7;--muted:#c0c1b9;--faint:#929895;
+  --gold:#efb52f;--copper:#e15b4d;--verd:#55a6b7;
+  --rose:#e16a5e;--slate:#80a5b1;--moss:#9aaa7b;--plum:#aa99b0;
+  --danger:#f0786b;--on-accent:#171b1f;
+  --app-backdrop:
+    radial-gradient(ellipse 72% 50% at 0% 0%,rgba(205,143,34,.12),transparent 72%),
+    radial-gradient(ellipse 65% 58% at 100% 78%,rgba(53,128,144,.10),transparent 72%),
+    linear-gradient(145deg,#252b30 0%,#171c20 100%);
+}
+html,body{background:var(--app-backdrop)!important;background-attachment:scroll!important;color:var(--fg)}
+html{background-color:var(--bg)!important}
+body{background-color:var(--bg)!important;font-family:var(--text);letter-spacing:-.012em}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;
+  background-image:repeating-linear-gradient(0deg,rgba(32,37,42,.12) 0,rgba(32,37,42,.12) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,transparent 1px,transparent 7px);
+  mix-blend-mode:multiply;
+}
+body>*{position:relative}
+body::before{z-index:0}
+.top,#main,.fab,#sheetRoot,.toast{z-index:1}
+#main,.stage,main{background:transparent!important}
+.top{
+  padding-top:calc(17px + env(safe-area-inset-top,0px));
+  padding-bottom:16px;
+  background:#22282d!important;color:#f3f0e8;
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 5px 0 rgba(32,37,42,.08);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.top::after{display:none}
+.brand{color:#f1b832;text-shadow:none;font-size:11px;letter-spacing:.22em}
+.brand::before{width:10px;height:10px;border-radius:1px;transform:rotate(45deg);background:var(--copper);box-shadow:0 0 0 4px rgba(217,76,63,.16)}
+.ver{color:#b7b9b5}
+.title{color:#f2efe7;text-shadow:none;letter-spacing:-.045em}
+.sub{color:#c0c4c1;font-family:var(--mono);font-size:11px;letter-spacing:.015em}
+.ctrls .btn{
+  color:#f2efe7;background:#30373c;border:1px solid #596064;
+  border-radius:5px;box-shadow:none;font-weight:600;
+}
+.ctrls .btn:hover{background:#41494d;border-color:var(--gold);box-shadow:none}
+.seg{padding:3px;gap:3px;border:1px solid #697176;border-radius:5px;background:#171c20;box-shadow:none}
+.seg button{border-radius:3px;color:#c3c5c1;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1e2327;box-shadow:none}
+.stage{padding-top:14px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.glance,.gcol{gap:15px}
+.glance{padding-top:12px}
+.glance .gsec,.priority-card,.meal-card,.home-card,.project-card,.shopping-card,.brief-card,.week-pulse,.queue{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line2);border-radius:6px;
+  background:var(--surface);
+  box-shadow:3px 4px 0 rgba(32,37,42,.10);
+}
+.glance .gsec,.brief-card,.week-pulse{padding:16px}
+.glance .gsec::before,.priority-card::before,.meal-card::before,.home-card::before,.project-card::before,.shopping-card::before{
+  content:"";position:absolute;top:0;left:0;width:42px;height:5px;
+  background:var(--gold);opacity:1;
+}
+.gsec h3,.brief-kicker,.week-pulse-head{
+  color:var(--muted);font-family:var(--mono);font-size:10px;
+  font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+}
+.gsec h3 b{color:var(--copper)}
+.nn{gap:2px;background:var(--line2);border:1px solid var(--line2);border-radius:5px;box-shadow:none}
+.nn>button{padding:15px;background:#e6e3db;border-radius:0}
+.nn>button:first-child{background:#f2f0e9}
+.nn>button:nth-child(2){background:#283137;color:#f4f0e8}
+.nn>button:nth-child(2) .lab{color:#efb52f}
+.nn>button:nth-child(2) .big{color:#f4f0e8!important}
+.nn>button:nth-child(2) .det{color:#c2c7c4!important}
+.nn .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em}
+.nn .big{font-family:var(--display);font-size:clamp(24px,5vw,32px);line-height:1.08;overflow-wrap:anywhere}
+.nn .det{font-family:var(--mono);font-size:11px}
+.weather-card{
+  border:1px solid #8f8b81!important;border-radius:6px!important;
+  background:linear-gradient(112deg,#e5b33d 0%,#edc65f 55%,#d9d4c5 100%)!important;
+  color:#25292c!important;box-shadow:3px 4px 0 rgba(32,37,42,.12)!important;
+}
+.weather-card *{color:inherit}
+.weather-place,.weather-updated,.weather-foot{color:#4b4e4c!important}
+.weather-card::after{border-color:rgba(32,37,42,.18)!important;box-shadow:0 0 0 18px rgba(32,37,42,.035),0 0 0 38px rgba(32,37,42,.02)!important}
+.brief-card,.week-pulse{background:#e9e6de}
+.brief-focus{border-color:#bcb8ad}
+.brief-focus-title{color:#22282d}
+.brief-focus-detail,.brief-metrics span,.week-pulse-metrics span{color:#626762}
+.brief-metrics b,.week-pulse-metrics b{color:#22282d}
+.brief-warning,.week-pulse-warning{background:#f1d9d2;color:#9e3d35;border-radius:3px}
+.ag-row{border-top:1px solid #cbc7bd;border-radius:2px}
+.ag-row.cur{background:linear-gradient(90deg,rgba(228,165,31,.20),transparent);box-shadow:inset 4px 0 0 var(--gold)}
+.ag-row:hover{background:rgba(83,124,139,.10)}
+.agtime,.agdur{font-family:var(--mono);font-size:10px}
+.mk{box-shadow:none}
+.stack{border-radius:2px}
+.priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:16px;background:#eeece5}
+.priority-head h3,.meal-card h3,.home-head h3,.project-card h3,.shopping-card h3{color:#242a2e}
+.priority-input,.meal-input,.project-next,.inp{
+  border-radius:4px!important;border-color:#a9a69d!important;background:#f8f6f0!important;color:#20262a!important;box-shadow:none!important;
+}
+.priority-input:focus,.meal-input:focus,.project-next:focus,.inp:focus{border-color:#b77e19!important;box-shadow:0 0 0 2px rgba(228,165,31,.16)!important}
+.priority-card input::placeholder,.meal-card input::placeholder,.project-card input::placeholder{color:#858780}
+.project-summary b,.project-card h3{color:#252b2f}
+.project-progress{background:#c8c4b9;border-radius:1px}
+.project-progress i{background:linear-gradient(90deg,#e4a51f 0 58%,#d94c3f 58% 78%,#537c8b 78%);border-radius:1px}
+.week-pulse{margin-bottom:15px}
+.week-pulse-bars i{height:6px;border-radius:1px;background:#c8c4b9}
+.week-pulse-bars em{border-radius:1px;background:linear-gradient(90deg,#e4a51f,#d94c3f)}
+.blk{border-radius:3px!important;border:1px solid rgba(20,25,28,.22)!important;box-shadow:2px 2px 0 rgba(20,25,28,.12)!important}
+.blk.fixed{filter:saturate(.88)}
+.blk.flex{border-style:dashed!important}
+.blk.live{outline:2px solid var(--gold);outline-offset:1px}
+.wgrid,.wlist{border-color:var(--line2)}
+.wh b{font-family:var(--display)}
+.queue{background:#e9e6de}
+.q-head{border-bottom:1px solid var(--line)}
+.sheet{
+  border:1px solid #747a78;border-radius:8px 8px 0 0;
+  background:#e9e6de!important;color:#252b2f;
+  box-shadow:0 -14px 50px rgba(20,25,28,.3);
+}
+.sh-top h2,.setrow p{color:#252b2f}
+.x{border-radius:4px}
+.lb{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#565c5d}
+.kind button,.chips button{border-radius:4px!important}
+.primary{background:var(--gold)!important;color:#20252a!important;border:1px solid #b77e19!important;box-shadow:2px 3px 0 rgba(32,37,42,.16)!important}
+.fab{
+  width:60px;height:60px;border-radius:5px!important;
+  background:var(--copper)!important;color:#fff!important;
+  border:2px solid #f0c4a9!important;
+  box-shadow:3px 4px 0 rgba(32,37,42,.24)!important;
+  animation:none!important;
+}
+.toast{border-radius:4px}
+.banner{border-radius:5px;background:#e9e6de;border-color:var(--line2)}
+:root[data-period="night"] .glance .gsec,
+:root[data-period="night"] .priority-card,:root[data-period="night"] .meal-card,
+:root[data-period="night"] .home-card,:root[data-period="night"] .project-card,
+:root[data-period="night"] .shopping-card,:root[data-period="night"] .brief-card,
+:root[data-period="night"] .week-pulse,:root[data-period="night"] .queue{
+  background:#292f34;color:#f0eee7;border-color:#596064;
+  box-shadow:3px 4px 0 rgba(0,0,0,.22);
+}
+:root[data-period="night"] .priority-head h3,:root[data-period="night"] .meal-card h3,
+:root[data-period="night"] .home-head h3,:root[data-period="night"] .project-card h3,
+:root[data-period="night"] .shopping-card h3,:root[data-period="night"] .brief-focus-title,
+:root[data-period="night"] .brief-metrics b,:root[data-period="night"] .week-pulse-metrics b{color:#f0eee7}
+:root[data-period="night"] .brief-focus{border-color:#596064}
+:root[data-period="night"] .brief-focus-detail,:root[data-period="night"] .brief-metrics span,
+:root[data-period="night"] .week-pulse-metrics span{color:#c0c1b9}
+:root[data-period="night"] .weather-card{background:linear-gradient(112deg,#6b5120,#78602b 55%,#3d4646)!important;color:#f4f0e8!important;border-color:#9d854f!important}
+:root[data-period="night"] .weather-place,:root[data-period="night"] .weather-updated,:root[data-period="night"] .weather-foot{color:#e1d9c5!important}
+:root[data-period="night"] .sheet{background:#252b30!important;color:#f0eee7}
+:root[data-period="night"] .sh-top h2,:root[data-period="night"] .setrow p{color:#f0eee7}
+:root[data-period="night"] .inp,:root[data-period="night"] .kind button,:root[data-period="night"] .chips button{background:#343b40!important;color:#f0eee7!important;border-color:#626968!important}
+@media(max-width:620px){
+  .top{padding-left:16px;padding-right:16px}
+  .stage{padding-left:12px;padding-right:12px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .glance{gap:13px;padding-top:10px}.gcol{gap:13px}
+  .glance .gsec,.brief-card,.week-pulse{padding:13px}
+  .priority-card,.meal-card,.home-card,.project-card,.shopping-card{padding:14px}
+  .nn>button{padding:13px 11px}
+  .weather-card{border-radius:5px!important}
+  .fab{width:56px;height:56px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.seg button,.ag-row,.blk,.fab{transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+  .fab:active{transform:translateY(2px)}
+}
+
 </style>
 <title>Meridian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1709,7 +1912,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='2.1.7';
+const VERSION='2.2.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
