@@ -514,7 +514,7 @@ body{font-size:17px;line-height:1.4}
 .weather-desc{font-size:15px;color:var(--muted);margin-top:2px}.weather-side{position:relative;z-index:1;text-align:right}
 .weather-range{font-family:var(--mono);font-size:14px;white-space:nowrap}.weather-rain{font-size:14px;color:var(--verd);margin-top:5px;white-space:nowrap}
 .weather-meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}
-.weather-meta button{background:none;border:0;color:var(--verd);font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.weather-meta a{color:var(--verd);text-decoration:none}.weather-meta a:hover{text-decoration:underline}.weather-meta button{background:none;border:0;color:var(--verd);font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .weather-card.loading .weather-temp{font-size:20px;letter-spacing:0;color:var(--muted)}
 @media(max-width:420px){.weather-card{padding:14px;gap:10px}.weather-symbol{font-size:32px;width:38px}.weather-place{font-size:10px}.weather-desc{font-size:13px}.weather-range,.weather-rain{font-size:12px}}
 
@@ -657,7 +657,7 @@ function weatherHTML(){
   return `<section class="weather-card" aria-label="Weather for today">
     <div class="weather-main"><span class="weather-symbol" aria-hidden="true">${icon}</span><div><div class="weather-place">${WEATHER_LOCATION.name}</div><div class="weather-temp">${temp}°</div><div class="weather-desc">${label}${Number.isFinite(apparent)?' · feels '+apparent+'°':''}</div></div></div>
     <div class="weather-side"><div class="weather-range">↑ ${Number.isFinite(high)?Math.round(high)+'°':'—'} &nbsp; ↓ ${Number.isFinite(low)?Math.round(low)+'°':'—'}</div><div class="weather-rain">${rain==null?'':('☂ '+Math.round(rain)+'% chance')}</div></div>
-    <div class="weather-meta"><span>${wind} km/h wind · Updated ${updated}</span><button type="button" data-weather-refresh>Refresh</button><span>Forecast: Open-Meteo</span></div>
+    <div class="weather-meta"><span>${wind} km/h wind · Updated ${updated}</span><button type="button" data-weather-refresh>Refresh</button><span>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></div>
   </section>`;
 }
 async function refreshWeather(force=false){
