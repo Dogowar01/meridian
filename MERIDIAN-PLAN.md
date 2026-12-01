@@ -78,3 +78,5 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] 2.3.0 Material Library: add four reusable SVG surface assets (weathered concrete, archival paper, brushed graphite, oxidised paint); apply restrained real texture overlays to the app canvas, editorial cards, weather panel, Now/Next graphite panel, accent bars and planner blocks; precache assets for offline use. SVG textures remain lightweight and scale cleanly. Existing data model and planner logic unchanged.
 
 - [x] 2.3.1 fix material stylesheet cascade placement: move the material overrides after the complete original stylesheet so later legacy rules cannot overwrite them; retain the four precached texture assets and existing user data.
+
+- [x] 2.3.2 replace feTurbulence-dependent SVG textures with explicit vector grain, paper fibres, concrete pores/cracks, graphite scratches and oxide flecks so texture marks render consistently in iOS Safari; increase texture visibility and tile scale.
