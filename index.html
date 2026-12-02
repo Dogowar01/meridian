@@ -2392,6 +2392,16 @@ body::before{display:none!important}
 .brief-metrics-core b{font-size:clamp(25px,5vw,32px)!important}
 
 </style>
+<style id="meridian-workspace-refinement">
+/* Meridian 3.2.0 workspace and planner refinement */
+.top{display:flex;flex-direction:column;align-items:stretch!important;gap:12px!important}.workspace-nav{display:flex;gap:7px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.workspace-nav button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 15px;border-radius:5px;font:600 12px var(--mono);letter-spacing:.08em;cursor:pointer;min-height:40px}.workspace-nav button[aria-pressed=true]{background:var(--copper);color:#fff9f0;border-color:var(--copper)}.workspace-nav button:not([aria-pressed=true]):hover{background:var(--raise);color:var(--fg)}.ctrls.workspace-static [data-nav]{display:none!important}
+.day-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-bottom:14px}.day-summary>div{background:var(--surface);padding:13px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}.day-summary b{font:600 clamp(16px,3.5vw,22px) var(--display);color:var(--copper);white-space:nowrap}.day-summary span{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.workspace-page{display:grid;gap:17px;max-width:1100px;margin:0 auto}.workspace-intro{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px;position:relative;overflow:hidden}.workspace-intro:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--copper)}.workspace-kicker{font:600 10px var(--mono);letter-spacing:.17em;color:var(--copper)}.workspace-intro h2{font:400 clamp(27px,5vw,40px)/1.05 var(--display);letter-spacing:-.04em;color:var(--fg);margin:12px 0 8px;max-width:650px}.workspace-intro p{color:var(--muted);font-size:14px;line-height:1.55;max-width:650px;margin:0}.workspace-stats{display:flex;gap:30px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}.workspace-stats>div{display:flex;flex-direction:column;gap:3px}.workspace-stats b{font:600 23px var(--display);color:var(--copper)}.workspace-stats span{font:10px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.projects-page>.project-card{margin:0}.projects-page .project-list{display:grid;gap:9px}.projects-page .project-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,145px);gap:9px 12px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--raise)}.projects-page .project-row>div{min-width:0}.projects-page .project-title{font:400 20px var(--display);color:var(--fg)}.projects-page .project-area{font:10px var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:4px}.projects-page .project-state{grid-column:2;grid-row:1;min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--fg);padding:6px}.projects-page .project-next{grid-column:1;grid-row:2;min-width:0}.projects-page .project-schedule{grid-column:2;grid-row:2;min-height:40px}.projects-page .project-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,180px);gap:8px;margin-top:14px}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.life-grid>div{display:grid;gap:16px;min-width:0}.life-grid .home-card,.life-grid .meal-card,.life-grid .shopping-card{margin:0}.life-priorities{margin:0!important}.life-note{color:var(--muted);font-size:13px;margin:6px 0 12px}
+@media(max-width:620px){.top{gap:9px!important}.workspace-nav{gap:4px;padding-top:8px}.workspace-nav button{flex:1;padding:8px 6px;font-size:10px}.day-summary>div{padding:10px 8px}.day-summary b{font-size:17px}.day-summary span{font-size:9px}.workspace-intro{padding:18px 16px}.workspace-stats{gap:16px;justify-content:space-between}.workspace-stats b{font-size:20px}.workspace-stats span{font-size:9px}.life-grid{grid-template-columns:1fr}.projects-page .project-row{grid-template-columns:minmax(0,1fr) 112px;padding:11px}.projects-page .project-next{grid-column:1;grid-row:2}.projects-page .project-schedule{grid-column:2;grid-row:2;font-size:11px;padding:6px}.projects-page .project-add{grid-template-columns:1fr}}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -2409,6 +2419,7 @@ body::before{display:none!important}
     </div>
     <button class="btn icon" id="settingsBtn" aria-label="Settings">⚙</button>
   </div>
+  <div class="workspace-nav" role="group" aria-label="Workspace"><button data-space="plan" aria-pressed="true">Plan</button><button data-space="projects" aria-pressed="false">Projects</button><button data-space="life" aria-pressed="false">Life</button></div>
 </header>
 <main id="main"></main>
 <button class="fab" id="fab" aria-label="Add block">+</button>
@@ -2444,7 +2455,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='3.1.1';
+const VERSION='3.2.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -2492,7 +2503,7 @@ function load(){
   S.homeTasks=Array.isArray(S.homeTasks)?S.homeTasks:[];
   S.projects=Array.isArray(S.projects)?S.projects:[];
   S.shopping=Array.isArray(S.shopping)?S.shopping:[];
-  try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month'].includes(u.view))UI.view=u.view}catch(e){}
+  try{const u=JSON.parse(localStorage.getItem(KEY+'.ui2')||'{}');if(['glance','day','week','month','projects','life'].includes(u.view))UI.view=u.view}catch(e){}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function saveUI(){try{localStorage.setItem(KEY+'.ui2',JSON.stringify({view:UI.view}))}catch(e){}}
@@ -2679,14 +2690,17 @@ function render(){
   const hasSample=S.blocks.some(b=>b.sample);
   let h='<div class="stage">';
   if(hasSample)h+=`<div class="banner"><span>You're looking at a sample week so you can see how it works.</span><button data-act="clearsample">Clear sample blocks</button></div>`;
-  h+=UI.view==='glance'?glanceHTML(UI.date):UI.view==='day'?dayHTML(UI.date):UI.view==='week'?(isNarrow()?weekListHTML(UI.date):weekHTML(UI.date)):monthHTML(UI.date);
+  h+=UI.view==='projects'?projectsPageHTML():UI.view==='life'?lifePageHTML(UI.date):UI.view==='glance'?glanceHTML(UI.date):UI.view==='day'?dayHTML(UI.date):UI.view==='week'?(isNarrow()?weekListHTML(UI.date):weekHTML(UI.date)):monthHTML(UI.date);
   h+='</div>';m.innerHTML=h;
   if(UI.lastView!==UI.view){if(UI.view!=='day')m.scrollTop=0;else UI.scrolled='';UI.lastView=UI.view}
+  $('#fab').hidden=UI.view==='projects'||UI.view==='life';
   if(UI.view==='day')autoScroll();
 }
 function renderTop(){
   const d=pd(UI.date);let title,sub;
-  if(UI.view==='glance'){
+  if(UI.view==='projects'){title='Projects';sub='Your creative work, interests and next steps';
+  }else if(UI.view==='life'){title='Life';sub='Home, meals and the everyday things to keep moving';
+  }else if(UI.view==='glance'){
     const isT=UI.date===todayS(),sch=schedule(UI.date),s=stats(UI.date,sch),n=nowMin();
     const left=sch.items.filter(x=>!x.done&&(!isT||x.end>n)).length;
     title=(isT?'Today, ':'')+d.toLocaleDateString('en-AU',isT?{day:'numeric',month:'long'}:{weekday:'long',day:'numeric',month:'long'});
@@ -2709,6 +2723,9 @@ function renderTop(){
   }
   $('#title').textContent=title;$('#sub').textContent=sub;
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===UI.view));
+  document.querySelectorAll('[data-space]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.space===(UI.view==='projects'?'projects':UI.view==='life'?'life':'plan')));
+  const staticPage=UI.view==='projects'||UI.view==='life';document.querySelector('.ctrls').classList.toggle('workspace-static',staticPage);document.querySelector('.seg').hidden=staticPage;
+  document.querySelectorAll('[data-nav]').forEach(b=>b.hidden=UI.view==='projects');
 }
 function blkHTML(it,date,sc,r0,wk){
   const b=it.b,dur=it.end-it.start,top=(it.start-r0)*sc,ht=Math.max(dur*sc-2,wk?10:16);
@@ -2722,9 +2739,9 @@ function blkHTML(it,date,sc,r0,wk){
     `<div class="t">${ic}${esc(b.title)}</div>${wk&&short?'':`<div class="m">${meta}</div>`}${wk?'':'<div class="rs" aria-hidden="true"></div>'}</div>`;
 }
 function dayHTML(date){
-  const sch=schedule(date),st=S.settings;
-  const items=lanes(sch.items.map(x=>Object.assign({},x)));
-  let h='<div class="day">'+queueHTML(date,sch)+`<div class="tlwrap"><div class="tl" style="height:${1440*SC}px">`;
+  const sch=schedule(date),st=S.settings,ss=stats(date,sch);
+  const items=lanes(sch.items.map(x=>Object.assign({},x))),pending=sch.flex.filter(b=>!b.done).length;
+  let h='<div class="day"><section class="day-summary"><div><b>'+fmtDur(ss.fixed)+'</b><span>fixed</span></div><div><b>'+fmtDur(ss.flex)+'</b><span>flexible</span></div><div><b>'+fmtDur(ss.free)+'</b><span>available</span></div><div><b>'+pending+'</b><span>to do</span></div></section>'+queueHTML(date,sch)+`<div class="tlwrap"><div class="tl" style="height:${1440*SC}px">`;
   for(let i=0;i<=24;i++){h+=`<div class="hr" style="top:${i*60*SC}px">${i<24?`<span>${fmtHr(i)}</span>`:''}</div>`;if(i<24)h+=`<div class="hr half" style="top:${(i*60+30)*SC}px"></div>`}
   h+=`<div class="off" style="top:0;height:${st.start*SC}px"></div><div class="off" style="top:${st.end*SC}px;height:${(1440-st.end)*SC}px"></div>`;
   h+=`<div class="area" data-date="${date}">`+items.map(it=>blkHTML(it,date,SC,0,false)).join('')+'</div>';
@@ -2828,6 +2845,14 @@ function projectsHTML(){
   return h;
 }
 
+function projectsPageHTML(){
+ const projects=S.projects,active=projects.filter(p=>p.status==='active').length,next=projects.filter(p=>p.status!=='done'&&String(p.next||'').trim()).length;
+ return '<div class="workspace-page projects-page"><section class="workspace-intro"><span class="workspace-kicker">YOUR CREATIVE DESK</span><h2>Make room for the work that matters.</h2><p>Keep longer-running ideas here. Give each project a next step, then schedule it when you are ready.</p><div class="workspace-stats"><div><b>'+active+'</b><span>active projects</span></div><div><b>'+next+'</b><span>next steps ready</span></div><div><b>'+projects.length+'</b><span>total projects</span></div></div></section>'+projectsHTML()+'</div>';
+}
+function lifePageHTML(date){
+ const overdue=S.homeTasks.filter(t=>t.repeat==='none'&&t.due<date&&(!t.doneOn||t.doneOn!==date)).length,pending=S.shopping.filter(x=>!x.done).length;
+ return '<div class="workspace-page life-page"><section class="workspace-intro"><span class="workspace-kicker">EVERYDAY ADMIN</span><h2>The practical things, in their place.</h2><p>Household tasks, meals and shopping live here, ready when you need them without competing with your daily plan.</p><div class="workspace-stats"><div><b>'+overdue+'</b><span>overdue tasks</span></div><div><b>'+pending+'</b><span>to pick up</span></div><div><b>'+S.homeTasks.length+'</b><span>home tasks</span></div></div></section><div class="life-grid"><div>'+homeTasksHTML(date)+'</div><div>'+mealsHTML(date)+shoppingHTML()+'</div></div><section class="priority-card life-priorities"><h3>Daily intentions</h3><p class="life-note">Optional notes for what you would like to make room for today.</p>'+prioritiesHTML(date)+'</section></div>';
+}
 function homeTaskDue(task,date){
   if(date<task.due)return false;
   if(task.repeat==='daily')return true;
@@ -3106,11 +3131,13 @@ main.addEventListener('click',e=>{
 
 /* ---------- header ---------- */
 document.querySelector('.top').addEventListener('click',e=>{
-  const n=e.target.closest('[data-nav]'),v=e.target.closest('[data-view]');
+  const n=e.target.closest('[data-nav]'),v=e.target.closest('[data-view]'),space=e.target.closest('[data-space]');
   if(n)nav(+n.dataset.nav);
   if(v){UI.view=v.dataset.view;saveUI();render()}
+  if(space){UI.view=space.dataset.space==='plan'?'glance':space.dataset.space;saveUI();render()}
 });
 function nav(dir){
+  if(UI.view==='projects')return;
   if(dir===0){UI.date=todayS();UI.scrolled='';render();return}
   if(UI.view==='day'||UI.view==='glance')UI.date=addDays(UI.date,dir);
   else if(UI.view==='week')UI.date=addDays(UI.date,7*dir);
