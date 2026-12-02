@@ -2455,7 +2455,7 @@ const CATS=[
 const catVar=id=>`var(${(CATS.find(c=>c.id===id)||CATS[CATS.length-1]).v})`;
 const DURS=[15,30,45,60,90,120,180];
 const KEY='meridian.v1';
-const VERSION='3.2.0';
+const VERSION='3.3.0';
 
 /* ---------- local weather ---------- */
 const WEATHER_KEY=KEY+'.weather';
@@ -2703,8 +2703,14 @@ function renderTop(){
   }else if(UI.view==='glance'){
     const isT=UI.date===todayS(),sch=schedule(UI.date),s=stats(UI.date,sch),n=nowMin();
     const left=sch.items.filter(x=>!x.done&&(!isT||x.end>n)).length;
-    title=(isT?'Today, ':'')+d.toLocaleDateString('en-AU',isT?{day:'numeric',month:'long'}:{weekday:'long',day:'numeric',month:'long'});
-    sub=`Wk ${isoWeek(UI.date)} · ${left} block${left===1?'':'s'} ${isT?'left':'planned'} · ${fmtDur(s.free)} free${sch.overflow.length?` · ${sch.overflow.length} won't fit`:''}`;
+    if(isT){
+      const hour=nowMin()/60;
+      title=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+      sub=`${d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})} · ${left} commitment${left===1?'':'s'} ahead · ${fmtDur(s.free)} free time${sch.overflow.length?` · ${sch.overflow.length} tasks need room`:''}`;
+    }else{
+      title=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+      sub=`Week ${isoWeek(UI.date)} · ${left} block${left===1?'':'s'} planned · ${fmtDur(s.free)} free time`;
+    }
   }else if(UI.view==='day'){
     title=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
     const s=stats(UI.date,schedule(UI.date));
@@ -3358,5 +3364,44 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!drag){re
 })();
 </script>
 
+<style id="meridian-3-3-welcome">
+/* 3.3.0 — make the daily landing feel like a welcoming personal workspace. */
+.top{padding-bottom:20px!important}
+.brand{letter-spacing:.22em!important}
+#title{font-size:clamp(38px,7vw,54px)!important;line-height:1.02!important}
+#sub{font-size:13px!important;line-height:1.5!important;max-width:680px}
+:root:not([data-period="night"]) .brief-card{
+ background:var(--plum)!important;color:#fff9f0!important;border:0!important;
+ box-shadow:0 8px 22px rgba(80,19,69,.12)!important;position:relative;overflow:hidden;
+}
+:root:not([data-period="night"]) .brief-card:after{
+ content:"";position:absolute;right:-48px;top:-78px;width:190px;height:190px;
+ border:1px solid rgba(253,191,104,.28);border-radius:50%;
+ box-shadow:0 0 0 22px rgba(253,191,104,.07),0 0 0 46px rgba(253,191,104,.045);
+ pointer-events:none;
+}
+:root:not([data-period="night"]) .brief-card .brief-kicker,
+:root:not([data-period="night"]) .brief-card .brief-date,
+:root:not([data-period="night"]) .brief-card .brief-focus-detail,
+:root:not([data-period="night"]) .brief-card .brief-metrics span{color:#f4eaf0!important}
+:root:not([data-period="night"]) .brief-card .brief-focus-title,
+:root:not([data-period="night"]) .brief-card .brief-metrics b{color:var(--gold)!important}
+:root:not([data-period="night"]) .brief-card .brief-focus{border-color:rgba(255,249,240,.24)!important}
+:root[data-period="night"] .brief-card{background:#501345!important;border-color:#704064!important;color:#fff9f0!important}
+:root[data-period="night"] .brief-card .brief-kicker,
+:root[data-period="night"] .brief-card .brief-date,
+:root[data-period="night"] .brief-card .brief-focus-detail,
+:root[data-period="night"] .brief-card .brief-metrics span{color:#f4eaf0!important}
+:root[data-period="night"] .brief-card .brief-focus-title,
+:root[data-period="night"] .brief-card .brief-metrics b{color:#FDBF68!important}
+:root[data-period="night"] .brief-card .brief-focus{border-color:rgba(255,249,240,.24)!important}
+.brief-card{padding:20px!important;border-radius:8px!important}
+.brief-card .brief-focus-title{font-size:clamp(25px,4.8vw,32px)!important}
+@media(max-width:620px){
+ .top{padding-top:calc(19px + env(safe-area-inset-top,0px))!important}
+ #title{font-size:42px!important}
+ .brief-card{padding:17px!important}
+}
+</style>
 </body>
 </html>
