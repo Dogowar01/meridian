@@ -88,3 +88,9 @@ GitHub Pages updates the app's code. It does not synchronise personal tasks betw
 - [x] 3.1.1 Focus the Glance landing page on the timetable, Now/Next, weather, daily briefing, agenda and time allocation. Remove shopping, household/housekeeping tasks, meals and today's priorities from the landing page. Simplify briefing metrics to free time and scheduled blocks. Existing feature functions and stored user data are retained; no data deleted.
 
 - [x] 3.2.0 five-part refinement: Day view workload summary for fixed, flexible, available and pending time; Projects gets a dedicated workspace with next-step scheduling; Plan / Projects / Life navigation; household tasks, meals, shopping and daily intentions grouped in Life; responsive Wada 329 visual refinement. Existing localStorage key and records preserved.
+
+
+## Stage 5 — make Meridian worth opening
+- [x] 3.3.0 Daily welcome: time-aware greeting, a clear date-and-day summary, and a more distinctive daily briefing panel using the existing Wada 329 palette.
+- [ ] Review the landing page after real-world use; refine the daily information hierarchy based on what is genuinely useful.
+- [ ] Keep the landing page calm and inviting; do not add features merely to fill space.
